@@ -709,7 +709,38 @@
   html body .contact-bottom{border-color:rgba(255,255,255,.1) !important;}
   html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{color:#f2f0ec !important;}
   html body .work-section.pg,html body section.work-section{background:#0e0e0f !important;}
+
+  /* name large + headline (draft A) */
+  html body .hero-info-block.jk .jk-name{font-family:'Inter','Pretendard',sans-serif;font-size:64px;font-weight:500;letter-spacing:-0.04em;line-height:1;color:#f2f0ec;margin:0 0 18px;}
+  html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{font-size:22px !important;line-height:1.3 !important;letter-spacing:-0.5px !important;color:rgba(242,240,236,.88) !important;font-weight:400 !important;}
+  html body .hero-info-block.jk .jk-sub{margin-top:16px !important;}
+  @media(max-width:860px){html body .hero-info-block.jk .jk-name{font-size:44px;}}
+
+  /* big bold name like reference (draft C) */
+  html body .hero-info-block.jk .jk-name{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:clamp(64px,8.6vw,124px) !important;font-weight:600 !important;letter-spacing:-0.055em !important;line-height:.9 !important;margin:0 0 28px -0.04em !important;color:#f2f0ec !important;}
+  @media(max-width:860px){html body .hero-info-block.jk .jk-name{font-size:64px !important;}}
+
+  /* reference-style title block (draft D) */
+  html body .hero-info-block.jk{padding-top:112px !important;padding-bottom:72px !important;}
+  html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:44px !important;font-weight:500 !important;letter-spacing:-0.045em !important;line-height:1.02 !important;color:#f2f0ec !important;margin:0 !important;max-width:none !important;}
+  html body .hero-info-block.jk .jk-sub{margin-top:96px !important;}
+  @media(max-width:860px){html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main{font-size:32px !important;}html body .hero-info-block.jk .jk-sub{margin-top:48px !important;}}
+
+  /* exact reference proportions (draft E): frame 1080 = ref 900 x1.2 */
+  html body .hero-info-block.jk{position:relative !important;box-sizing:border-box !important;height:364px !important;min-height:0 !important;padding-top:56px !important;padding-bottom:0 !important;}
+  html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{font-size:43px !important;line-height:44.4px !important;letter-spacing:-0.045em !important;max-width:640px !important;}
+  html body .hero-info-block.jk .jk-intro{position:static !important;}
+  html body .hero-info-block.jk .jk-sub{position:absolute !important;left:180px;bottom:19px;margin:0 !important;font-size:12px !important;line-height:1.4 !important;}
+  html body .cnav.at-top{background:transparent !important;border-bottom-color:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+  @media(max-width:860px){html body .hero-info-block.jk{height:auto !important;padding-top:96px !important;padding-bottom:40px !important;}html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main{font-size:32px !important;line-height:1.04 !important;}html body .hero-info-block.jk .jk-sub{position:static !important;margin-top:40px !important;}}
+
+  /* square cards (draft) */
+  html body .pg-img,html body .pg-card,html body .pg-item,html body .pg-grid > *,html body .pg-img img{border-radius:0 !important;}
+
+  /* title font: bold like reference (draft) */
+  html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:-0.05em !important;}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -732,7 +763,8 @@
 <header class="hero-info-block jk page-view active" id="top" data-view="work" style="--pv-display:flex;">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="jk-intro">
-    <h1 class="jk-main">Chloe Kim is a product designer<br class="jb"> shaping how people interact with emerging technologies.</h1>
+    <h1 class="jk-name">Chloe Kim</h1>
+    <p class="jk-main">From problem solving to making every detail work together.</p>
     <p class="jk-sub">Previously at <a href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>, I designed AI experiences for TVs and home robots.<br class="sb"> I&rsquo;m now pursuing a <a href="https://mde.harvard.edu/" target="_blank" rel="noopener">Master in Design Engineering at Harvard</a> and designing interactions<br class="sb"> for AI glasses at Harvard Medical School&rsquo;s <a href="https://wang.hms.harvard.edu/" target="_blank" rel="noopener">AI &amp; Robotics Lab</a>.</p>
   </div>
 </header>
@@ -1073,5 +1105,6 @@
   if(document.readyState==='complete') init(); else addEventListener('load',init);
 })();
 </script>
+<script>(function(){var n=document.querySelector('.cnav');if(!n)return;function u(){n.classList.toggle('at-top',window.scrollY<8)}u();window.addEventListener('scroll',u,{passive:true});})();</script>
 </body>
 </html>
