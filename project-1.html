@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N6ZJLCHH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="UTF-8">
+<title>Samsung Vision AI - AI Screen Experience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Pretendard';
+    src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Light.woff2') format('woff2');
+    font-weight:300; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Pretendard';
+    src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Pretendard';
+    src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2');
+    font-weight:500; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Pretendard';
+    src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Pretendard';
+    src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');
+    font-weight:700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Pretendard';
+    src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    --font: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --white:#ffffff;
+    --black:#000000;
+    --accent:#00eeff;
+    --label:#e6e6e6;
+    --body:#bdbdbd;
+    --muted:#8f8f8f;
+    --bg-black:#000000;
+    --bg-feature:#353535;
+    --card-dark:#232323;
+    --card-teal:#021213;
+    --card-scenario:#1c1d1c;
+    --card-scenario2:#3d3d3d;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font);
+    color:var(--body);
+    background:var(--black);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  img{max-width:100%;display:block;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  .reveal.is-in{opacity:1;transform:translateY(0);}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 20.14%;}
+
+  .back-bar{position:sticky;top:0;z-index:100;background:rgba(0,0,0,0.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.1);padding:1.3rem 0;}
+  .back-bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:0;padding-bottom:0;}
+  .back-bar a{font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#fff;opacity:0.65;text-decoration:none;transition:opacity 0.2s;}
+  .back-bar a:hover{opacity:1;}
+  .back-bar span{font-size:13px;opacity:0.4;letter-spacing:0.06em;text-transform:uppercase;color:#fff;}
+  footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:0;padding-bottom:0;}
+  footer a{color:inherit;text-decoration:none;}
+
+  /* ===== TYPE SCALE ===== */
+  .label{
+    font-size:15px;
+    line-height:1.3;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--muted);
+    font-weight:500;
+    margin:0 0 12px;
+  }
+  h1.h1{
+    font-size:40px;
+    line-height:1.15;
+    font-weight:600;
+    color:var(--white);
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  h2.h2{
+    font-size:24px;
+    line-height:1.35;
+    font-weight:600;
+    color:var(--white);
+    margin:0 0 14px;
+    max-width:780px;
+  }
+  h2.h2 .light{font-weight:400;color:var(--muted);font-size:0.85em;}
+  p.body-text{
+    font-size:16px;
+    line-height:1.65;
+    font-weight:400;
+    color:var(--body);
+    margin:0 0 24px;
+    max-width:820px;
+  }
+  .subtitle{
+    font-size:20px;
+    line-height:1.4;
+    font-weight:400;
+    color:var(--accent);
+    margin:0 0 30px;
+    max-width:760px;
+  }
+
+  section{padding:0;}
+  .section-pad{padding:64px 0;}
+
+  /* ===== HERO ===== */
+  .hero-visual{line-height:0;}
+  .hero-visual img{width:100%;display:block;}
+  .hero-info{background:var(--bg-black);padding:44px 0 40px;}
+  .confidential-note{background:#1c1f21;border-radius:14px;padding:20px 26px;margin-top:24px;max-width:820px;font-size:15px;color:var(--body);line-height:1.6;}
+  .meta-row{display:flex;gap:64px;flex-wrap:wrap;padding:30px 0 32px;}
+  .meta-col .label{margin-bottom:10px;color:var(--white);}
+  .meta-col p{margin:0;font-size:15px;line-height:1.6;color:var(--body);max-width:340px;}
+  .divider{border:none;border-top:1px solid #2a2a2a;margin:0;}
+
+  /* ===== BACKGROUND SECTION ===== */
+  .bg-background{background:var(--bg-black);position:relative;overflow:hidden;}
+  .bg-background .photo-overlay{
+    position:absolute;top:0;right:0;width:46%;height:auto;display:block;
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 8%);
+    mask-image:linear-gradient(to right, transparent 0%, #000 8%);
+  }
+  .bg-background .wrap{position:relative;z-index:1;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px;}
+  .stat-card{background:rgba(38,38,38,0.82);border-radius:18px;padding:24px 16px 28px;}
+  .stat-card h4{font-size:15px;font-weight:500;color:var(--white);margin:0 0 22px;line-height:1.4;}
+  .stat-card p{font-size:16px;line-height:1.4;color:var(--body);margin:0;}
+
+  /* ===== MAIN SCENARIOS ===== */
+  .bg-scenarios{background:var(--bg-black);}
+  .scen-head{display:flex;gap:32px;align-items:flex-start;justify-content:space-between;margin-bottom:28px;}
+  .scen-head .text{flex:1 1 auto;max-width:640px;}
+  .scen-head .photo{flex:0 0 auto;width:46%;border-radius:12px;overflow:hidden;}
+  .big-card{background:var(--card-scenario);border-radius:16px;padding:36px 40px 44px;margin-bottom:20px;}
+  .big-card h3{font-size:20px;font-weight:600;color:var(--white);margin:0 0 30px;}
+  .num-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.15fr);column-gap:24px;row-gap:20px;margin-bottom:40px;align-items:start;}
+  .num-row > .num-badge{grid-column:1;grid-row:1;}
+  .num-row > .num-text{grid-column:2;grid-row:1;}
+  .num-row > .num-media{grid-column:3;grid-row:1;}
+  /* stacked variant (recipe): text on top, media full width below */
+  .big-card.stacked .num-row{grid-template-columns:30px minmax(0,1fr);column-gap:20px;}
+  .big-card.stacked .num-row > .num-text{grid-column:2;grid-row:1;}
+  .big-card.stacked .num-row > .num-media{grid-column:2;grid-row:2;}
+  .num-row:last-child{margin-bottom:0;}
+  .num-badge{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#4a4a4a;color:var(--white);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;margin-top:2px;
+  }
+  .num-row .num-text{max-width:none;}
+  .num-row h4{font-size:18px;font-weight:600;color:var(--white);margin:0 0 12px;line-height:1.35;}
+  .num-row p{font-size:15px;line-height:1.6;color:var(--body);margin:0;}
+  .num-row .num-media{min-width:0;}
+  .num-media img{border-radius:8px;width:100%;}
+  .num-media.two-up{display:flex;gap:12px;}
+  .num-media.two-up img{border-radius:8px;flex:1 1 0;min-width:0;width:0;}
+  .side-note{font-size:15px;line-height:1.7;color:var(--white);margin:0 0 14px;}
+  .pill-badge{
+    display:inline-block;background:#0f3c3e;color:var(--accent);border-radius:20px;
+    padding:7px 14px;font-size:13px;font-weight:500;margin-bottom:18px;
+  }
+
+  /* ===== FEATURE SECTIONS (shared bg) ===== */
+  .bg-feature{background:var(--bg-feature);}
+  .feature-visual{border-radius:14px;overflow:hidden;margin-bottom:32px;}
+  .feature-pair{display:flex;border-radius:0;}
+  .feature-pair img{min-width:0;width:0;height:auto;}
+  .ux-row{display:flex;gap:40px;padding:22px 0;margin-bottom:4px;}
+  .ux-row h4{flex:0 0 300px;font-size:17px;font-weight:600;color:var(--white);margin:0;line-height:1.4;}
+  .ux-row p{flex:1 1 auto;font-size:15px;line-height:1.65;color:var(--body);margin:0;max-width:640px;}
+  .reflection{margin-top:40px;}
+  .reflection .r-label{font-size:16px;font-weight:600;color:var(--white);margin:0 0 4px;}
+  .reflection .r-title{font-size:16px;font-weight:600;color:var(--white);margin:0 0 18px;}
+  .reflection p{font-size:15px;line-height:1.7;color:var(--body);margin:0 0 18px;max-width:920px;}
+  .reflection p:last-child{margin-bottom:0;}
+  .section-divider{border:none;border-top:1px solid #464646;margin:56px 0 0;}
+
+  .scenario-card{background:#4a4a4a;border-radius:16px;padding:28px 32px 32px;margin:28px 0 40px;}
+  .scenario-card .sc-label{font-size:16px;font-weight:400;color:var(--white);margin:0 0 4px;display:inline-block;}
+  .scenario-card .sc-inline{font-size:16px;color:var(--body);}
+  .sc-row{display:flex;align-items:center;gap:18px;margin-top:20px;}
+  .sc-row .arrow{font-size:22px;color:var(--white);flex:0 0 auto;}
+  .sc-remote-phone{position:relative;flex:0 0 auto;width:280px;height:200px;}
+  .sc-remote-phone .remote{width:200px;border-radius:10px;position:absolute;top:0;left:0;}
+  .sc-remote-phone .phone{width:190px;border-radius:10px;position:absolute;left:65px;top:95px;}
+  .sc-row .contentgrid{flex:1 1 auto;min-width:0;max-width:100%;height:auto;display:block;border-radius:10px;}
+  .sc-two{display:flex;gap:20px;flex:1 1 auto;}
+  .sc-two .col{flex:1 1 0;}
+  .sc-two img{border-radius:10px;width:100%;}
+  .sc-two p{font-size:15px;line-height:1.55;color:var(--white);margin:10px 0 0;}
+
+  .final-row{display:flex;align-items:center;gap:10px;margin-top:36px;}
+  .final-row img{flex:1 1 0;border-radius:10px;min-width:0;}
+  .final-row .arrow{flex:0 0 auto;font-size:20px;color:var(--body);padding:0 4px;}
+
+  @media (max-width:900px){
+    .wrap{padding:0 28px;}
+    h1.h1{font-size:28px;}
+    h2.h2{font-size:20px;}
+    .subtitle{font-size:17px;}
+    p.body-text,.stat-card p,.ux-row p,.reflection p,.num-row p{font-size:14px;}
+    .meta-row{gap:24px;}
+    .stat-grid{grid-template-columns:1fr;}
+    .bg-background .photo-overlay{width:100%;opacity:.45;}
+    .scen-head{flex-direction:column;}
+    .scen-head .photo{width:100%;}
+    .num-row,.big-card.stacked .num-row{grid-template-columns:30px minmax(0,1fr);column-gap:14px;row-gap:16px;margin-bottom:32px;}
+    .num-row > .num-text,.big-card.stacked .num-row > .num-text{grid-column:2;grid-row:1;}
+    .num-row > .num-media,.big-card.stacked .num-row > .num-media{grid-column:2;grid-row:2;}
+    .num-row .num-text{flex:none;max-width:none;width:100%;}
+    .num-row .num-media{flex:none;width:100%;}
+    .ux-row{flex-direction:column;gap:8px;}
+    .ux-row h4{flex:none;}
+    .sc-row,.sc-two,.final-row{flex-direction:column;}
+    .final-row .arrow{transform:rotate(90deg);}
+    .feature-pair{flex-direction:column;}
+    .feature-pair img{width:100%;}
+    .final-row img{flex:none !important;width:100%;}
+    .num-media img{max-width:100% !important;flex-basis:100% !important;}
+  }
+
+  /* body copy unified to 15px (2026-11-01) */
+  .stat-card p,.scen-head .body-text,.scenario-card .sc-inline{font-size:15px !important;}
+  /* ===== smaller base text (2026-11-06) ===== */
+  p.body-text{font-size:13.5px !important;line-height:1.7;}
+  .meta-col p,.confidential-note,.num-row p,.ux-row p,.reflection p,.side-note,.sc-two p{font-size:13px !important;}
+  .stat-card p,.scen-head .body-text,.scenario-card .sc-inline,.scenario-card .sc-label{font-size:13.5px !important;}
+  @media(max-width:768px){p.body-text,.stat-card p,.ux-row p,.reflection p,.num-row p{font-size:13.5px !important;}}
+  /* ===== CES Sports Scenario carousel (2026-11-06) ===== */
+  .scc{position:relative;width:100%;margin:0 0 56px;}
+  .scc-title{font-size:15px;font-weight:400;color:var(--white);margin:0 0 18px;}
+  .scc-wrap{position:relative;}
+  .scc-viewport{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:16px;}
+  .scc-viewport::-webkit-scrollbar{display:none}
+  .scc-card{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:clamp(20px,2.4vw,32px);align-items:center;background:var(--card-scenario,#1c1c1e);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:clamp(20px,2.2vw,30px);box-sizing:border-box;}
+  .scc-media img{width:100%;border-radius:10px;display:block;}
+  .scc-media.two{display:flex;flex-direction:column;gap:10px}
+  .scc-notes{margin-top:16px}
+  .scc-notes .side-note{margin:0 0 8px}
+  .scc-notes .pill-badge{margin-bottom:12px}
+  .scc-text h4{font-size:15px;font-weight:400;line-height:1.4;color:var(--white);margin:0 0 10px;letter-spacing:-.005em;}
+  .scc-text p{font-size:13.5px;line-height:1.65;color:var(--body);margin:0;}
+  .scc-btn{position:absolute;top:50%;margin-top:-32px;z-index:2;background:none;border:0;color:var(--white);opacity:.75;cursor:pointer;display:grid;place-items:center;width:64px;height:64px;padding:0;transition:opacity .2s,transform .2s;}
+  .scc-btn.prev{left:-68px} .scc-btn.next{right:-68px}
+  .scc-btn:hover{opacity:1}
+  .scc-btn.prev:hover{transform:translateX(-3px)} .scc-btn.next:hover{transform:translateX(3px)}
+  .scc-btn[disabled]{opacity:.18;cursor:default;transform:none}
+  .scc-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+  .scc-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,width .3s}
+  .scc-dots span.on{background:#fff;width:18px;border-radius:3px}
+  @media(max-width:1100px){.scc-btn{width:48px}.scc-btn.prev{left:-52px}.scc-btn.next{right:-52px}}
+  @media(max-width:768px){
+    .scc-title{margin-left:0}
+    .scc-btn{display:none}
+    .scc-card{grid-template-columns:1fr;gap:18px;padding:20px}
+  }
+  /* ===== scenario carousel: flat layout (2026-11-06 v2) ===== */
+  .scc-viewport{border-radius:0 !important;}
+  .scc-card{background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 56px !important;grid-template-columns:minmax(0,39%) minmax(0,1fr) !important;gap:46px !important;align-items:center !important;}
+  .scc-media img{border-radius:4px !important;}
+  .scc-text h4{font-size:15px !important;margin:0 0 10px !important;}
+  .scc-btn{width:44px !important;height:44px !important;margin-top:-22px !important;}
+  .scc-btn.prev{left:-8px !important;} .scc-btn.next{right:-8px !important;}
+  .scc-dots{display:none !important;}
+  .scc{margin-bottom:72px !important;}
+  .scc-title{margin-bottom:28px !important;}
+  @media(max-width:768px){.scc-card{grid-template-columns:1fr !important;padding:0 !important;gap:16px !important;}}
+  /* ===== ALLO-style layout (2026-11-07) — body stays Pretendard 13.5 ===== */
+  :root{--bg-feature:#0b0b0c;--line:rgba(255,255,255,.08);--ink:#e8e4dc;--ink-dim:rgba(232,228,220,.38);}
+  /* type hierarchy (ALLO) */
+  .label{font-size:10.4px !important;font-weight:500 !important;letter-spacing:.2em !important;color:var(--ink-dim) !important;margin-bottom:14px !important;}
+  .meta-col .label{font-size:9.3px !important;letter-spacing:.16em !important;margin-bottom:8px !important;}
+  h1.h1{font-size:37.4px !important;font-weight:400 !important;letter-spacing:-.01em !important;line-height:1.25 !important;color:var(--ink) !important;}
+  .subtitle{font-size:17px !important;font-weight:300 !important;line-height:1.5 !important;}
+  h2.h2{font-size:31.2px !important;font-weight:400 !important;line-height:1.2 !important;color:var(--ink) !important;max-width:none !important;}
+  h2.h2 .light{font-size:.6em !important;font-weight:300 !important;}
+  .meta-col p{font-size:12.5px !important;font-weight:300 !important;color:rgba(232,228,220,.7) !important;}
+  .confidential-note{font-size:12.5px !important;font-weight:300 !important;background:rgba(255,255,255,.04) !important;border:1px solid var(--line);}
+  /* sections: one dark canvas separated by hairlines, generous spacing */
+  .bg-feature{background:var(--bg-feature) !important;border-top:1px solid var(--line);}
+  .section-pad{padding-top:120px !important;padding-bottom:120px !important;}
+  section.bg-feature[style*="padding-top"]{padding-top:120px !important;}
+  /* background cards → translucent ALLO stat cards */
+  .stat-card{background:rgba(20,20,22,.72) !important;border:1px solid var(--line);border-radius:14px !important;padding:24px 22px 26px !important;backdrop-filter:blur(8px);}
+  .stat-card h4{font-size:15.2px !important;font-weight:500 !important;color:var(--ink) !important;margin-bottom:14px !important;}
+  /* feature rows → hairline key/value rows */
+  .ux-row{border-top:1px solid var(--line);padding:26px 0 !important;margin:0 !important;gap:48px !important;}
+  .ux-row:last-of-type{border-bottom:1px solid var(--line);}
+  .ux-row h4{font-size:15.2px !important;font-weight:500 !important;color:var(--ink) !important;flex-basis:280px !important;}
+  /* scenario boxes → translucent panels */
+  .scenario-card{background:rgba(255,255,255,.035) !important;border:1px solid var(--line);border-radius:16px !important;}
+  .scenario-card .sc-label{font-size:12.5px !important;font-weight:500 !important;color:var(--ink-dim) !important;text-transform:uppercase;letter-spacing:.14em;}
+  /* reflection → ALLO feature block */
+  .reflection{margin-top:56px !important;padding:36px 40px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);}
+  .reflection .r-label{font-size:12.5px !important;font-weight:300 !important;color:var(--ink-dim) !important;margin-bottom:6px !important;}
+  .reflection .r-title{font-size:21.6px !important;font-weight:600 !important;line-height:1.3 !important;color:var(--ink) !important;margin-bottom:18px !important;}
+  .scc-title{font-size:15.2px !important;font-weight:500 !important;color:var(--ink) !important;}
+  .scc-text h4{font-size:15.2px !important;font-weight:500 !important;color:var(--ink) !important;}
+  @media(max-width:768px){h1.h1{font-size:28px !important}h2.h2{font-size:23px !important}.subtitle{font-size:15px !important}.reflection{padding:24px 20px}.reflection .r-title{font-size:18px !important}.section-pad,section.bg-feature[style*="padding-top"]{padding-top:72px !important;padding-bottom:72px !important}}
+  .scen-head h2.h2 .light,h2.h2 .light{display:block !important;font-size:13.5px !important;font-weight:400 !important;color:var(--body) !important;line-height:1.7 !important;letter-spacing:0 !important;margin-top:12px;}
+  /* ===== scenario rail: vertical cards, side-scrolling (2026-11-07) ===== */
+  .scc-viewport{gap:16px;scroll-snap-type:x mandatory;scroll-padding-left:0;border-radius:0 !important;}
+  .scc-card{flex:0 0 calc((100% - 16px) / 2.15) !important;grid-template-columns:1fr !important;align-items:start !important;align-content:start;gap:22px !important;background:#333335 !important;border:0 !important;border-radius:28px !important;padding:26px 26px 32px !important;scroll-snap-align:start;}
+  .scc-media img{border-radius:6px !important;aspect-ratio:16/9;object-fit:cover;}
+  .scc-text h4{margin:0 0 10px !important;}
+  .scc-text p{color:rgba(232,228,220,.62) !important;}
+  .scc-btn.prev{left:-64px !important;} .scc-btn.next{right:-64px !important;}
+  @media(max-width:1100px){.scc-btn.prev{left:-50px !important}.scc-btn.next{right:-50px !important}}
+  @media(max-width:768px){.scc-card{flex-basis:84% !important;padding:18px 18px 24px !important;border-radius:22px !important;}}
+  /* ===== centered rail: active card in the middle, dimmed neighbours (2026-11-07) ===== */
+  .scc-viewport{scroll-snap-type:x mandatory;gap:18px;}
+  .scc-card{flex:0 0 42% !important;scroll-snap-align:center !important;background:#161617 !important;border:1px solid rgba(255,255,255,.14) !important;border-radius:40px !important;padding:30px 30px 38px !important;opacity:.32;transition:opacity .45s ease;}
+  .scc-card.is-active{opacity:1;}
+  .scc-text p{color:rgba(232,228,220,.6) !important;}
+  @media(max-width:768px){.scc-card{flex-basis:82% !important;border-radius:26px !important;padding:18px 18px 24px !important;}}
+  /* ===== light cards (ref. product card rail) (2026-11-07) ===== */
+  .scc-card{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:0 !important;background:#F4F2F0 !important;border:0 !important;border-radius:14px !important;padding:30px 28px 34px !important;opacity:.45;}
+  .scc-card.is-active{opacity:1;}
+  .scc-text{display:contents;}
+  .scc-text h4{order:0;text-align:center;font-size:14.5px !important;font-weight:500 !important;color:#1d1d1f !important;line-height:1.3 !important;letter-spacing:-.01em;margin:0 0 22px !important;}
+  .scc-media{order:1;}
+  .scc-media img{border-radius:6px !important;box-shadow:0 6px 24px -10px rgba(0,0,0,.25);}
+  .scc-text p{order:2;text-align:center;font-size:13.5px !important;color:#4d4d51 !important;line-height:1.6 !important;margin:24px 0 0 !important;}
+  @media(max-width:768px){.scc-card{padding:22px 18px 24px !important;border-radius:12px !important;}.scc-text h4{font-size:14px !important;margin-bottom:16px !important;}}
+  /* tighter card, same font + image size */
+  .scc-card{flex-basis:calc(42% - 24px) !important;padding:18px 16px 22px !important;border-radius:12px !important;}
+  .scc-text h4{margin-bottom:14px !important;}
+  .scc-text p{margin-top:14px !important;}
+  .scc-text h4{text-wrap:balance;max-width:28ch;margin-left:auto !important;margin-right:auto !important;}
+  /* dark card #353535 */
+  .scc-card{background:#353535 !important;}
+  .scc-text h4{color:#f2f0ec !important;}
+  .scc-text p{color:rgba(242,240,236,.62) !important;}
+  .scc-media img{box-shadow:0 6px 20px -10px rgba(0,0,0,.6) !important;}
+  .meta-col a.award-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:opacity .2s;}
+  .meta-col a.award-link:hover{opacity:.7;}
+  /* ===== match Ballie type system (2026-11-08) ===== */
+  h1.h1,h2.h2{letter-spacing:-1px !important;}
+  .stat-card h4,.ux-row h4{font-size:13.5px !important;font-weight:500 !important;}
+  .ux-row p{font-size:13.5px !important;}
+  .reflection .r-title{font-size:24px !important;font-weight:400 !important;letter-spacing:-1px;line-height:1.2 !important;}
+  @media(max-width:768px){.reflection .r-title{font-size:19px !important;}}
+  /* ===== restructure (2026-11-08) ===== */
+  .intro-text{max-width:720px;margin-top:4px;}
+  .intro-text .body-text{margin:0 0 12px;}
+  .challenge{margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);max-width:820px;}
+  .challenge .label{margin-bottom:12px !important;}
+  .challenge-q{font-size:23px;font-weight:400;line-height:1.35;letter-spacing:-1px;color:var(--white);margin:0;}
+  .chapter{padding:0;}
+  .challenge-band{background:#212121;padding:48px 0 52px !important;}
+  .challenge-band .challenge{margin:0;padding:0;border:0;}
+  .challenge-band + section{padding-top:56px !important;}
+  .chapter span{display:block;font-size:10.4px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.38);padding-top:18px;border-top:1px solid rgba(255,255,255,.12);}
+  .feature-intro{max-width:720px;margin:-6px 0 28px !important;}
+  .principle + .principle{margin-top:64px;}
+  .p-title{font-size:24px;font-weight:400;letter-spacing:-1px;line-height:1.25;color:var(--white);margin:0 0 14px;}
+  .principle > .body-text{max-width:720px;margin:0 0 8px;}
+  .principle-img{margin-top:24px;max-width:640px;}
+  @media(max-width:768px){.challenge-q{font-size:18px}.p-title{font-size:19px}}
+  /* ===== hero = ALLO layout + gradient (2026-11-08) ===== */
+  .vhero{position:relative;overflow:hidden;background:#141414;padding:0 0 80px;}
+  .vhero-bg{position:absolute;left:0;right:0;bottom:0;height:70%;background:radial-gradient(ellipse at 85% 30%,#ec4899 0%,transparent 55%),radial-gradient(ellipse at 15% 80%,#7c3aed 0%,transparent 60%);opacity:.22;filter:blur(50px) saturate(1.3);pointer-events:none;}
+  .vhero-image{position:relative;z-index:2;max-width:min(1110px, calc((100vh - 300px) * 1.793), calc(100% - 48px));margin:0 auto;border-radius:0 0 4px 4px;overflow:hidden;}
+  @media(max-width:860px){.vhero-image{max-width:100%;}}
+  .vhero-image img{width:100%;height:auto;aspect-ratio:1110/619;object-fit:cover;object-position:center;display:block;}
+  .vhero-content{position:relative;z-index:2;max-width:864px;margin:0 auto;padding:51px 0 0;}
+  .vhero-tag{display:block;font-size:9.92px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,228,220,.75);margin-bottom:16px;}
+  h1.h1.vhero-title{margin:0 0 28px !important;line-height:1.25 !important;}
+  .vhero .confidential-note{margin:0 0 40px;}
+  .vhero-meta{display:grid;grid-template-columns:0.9fr 1.3fr 1fr 1fr;gap:32px;max-width:880px;}
+  .vmeta-label{display:block;font-size:9.28px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,228,220,.38);margin-bottom:11px;}
+  .vmeta-value{display:block;font-size:12.48px;font-weight:300;line-height:1.6;color:rgba(232,228,220,.7);max-width:240px;}
+  .vmeta-value a.award-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+  @media(max-width:860px){.vhero-content{padding:38px 24px 0}.vhero-meta{grid-template-columns:1fr;gap:22px}.vmeta-value{max-width:none}}
+  .ux-row{padding:18px 0 !important;}
+  /* no header bar: only a back link at top-left (2026-11-10) */
+  .back-bar{position:absolute !important;top:0;left:0;right:auto;background:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border:0 !important;padding:26px 32px !important;z-index:10;}
+  .back-bar .wrap{display:block;width:auto;max-width:none;padding:0 !important;margin:0;}
+  .back-bar span{display:none;}
+  @media(max-width:860px){.back-bar{position:relative !important;padding:18px 24px !important;}}
+  .section-pad{padding-top:72px !important;padding-bottom:72px !important;}
+  .ux-row:last-of-type{border-bottom:none !important;}
+  .ux-row{padding:14px 0 !important;}
+  .section-pad{padding-top:56px !important;padding-bottom:56px !important;}
+  .feature-video{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;background:#000;}
+  .img-pair{display:flex;gap:8px;margin:0 0 28px;}
+  .img-pair img{display:block;min-width:0;width:100%;height:auto;border-radius:12px;}
+  .principle-pair{margin:24px 0 0;}
+  @media(max-width:768px){.img-pair{flex-direction:column;}}
+  .feature-video.movie{aspect-ratio:1200/636;}
+  .principles-intro{max-width:720px;margin:-4px 0 40px !important;}
+  .media-link{display:block;max-width:640px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .2s;}
+  .media-link:hover{border-color:rgba(255,255,255,.35);}
+  .media-src{display:block;font-size:10.4px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,228,220,.45);margin-bottom:10px;}
+  .media-title{display:block;font-size:17px;font-weight:400;line-height:1.4;color:var(--white);margin-bottom:12px;}
+  .media-cta{font-size:13px;color:rgba(232,228,220,.7);}
+  .why-tv{margin-top:44px;max-width:720px;}
+  .why-tv .label{margin-bottom:12px !important;}
+  .why-lead{font-size:23px;font-weight:400;line-height:1.35;letter-spacing:-1px;color:var(--white);margin:0 0 12px;}
+  @media(max-width:768px){.why-lead{font-size:18px}}
+  /* remove lines that don't separate anything */
+  .bg-feature{border-top:none !important;}
+  :not(.ux-row) + .ux-row{border-top:none !important;}
+  /* design challenge band: soft gradient from hero image palette */
+  .challenge-band{position:relative;overflow:hidden;}
+  .challenge-band::before{content:"";position:absolute;inset:-40%;background:radial-gradient(ellipse at 22% 70%,#7a5cf0 0%,transparent 55%),radial-gradient(ellipse at 82% 30%,#4f5fe0 0%,transparent 55%),radial-gradient(ellipse at 55% 110%,#b48ae8 0%,transparent 45%);opacity:.22;filter:blur(50px) saturate(1.2);pointer-events:none;}
+  .challenge-band .wrap{position:relative;z-index:1;}
+  .feature-video.aibtn{aspect-ratio:2/1;}
+  .feature-video.football{aspect-ratio:1920/680;}
+  .sports-video{margin:8px 0 40px;}
+  .media-link + .media-link{margin-top:12px;}
+  .back-bar a{font-size:11px !important;letter-spacing:.08em !important;}
+  /* ===== type cleanup (2026-11-11): tracking -1px, merged near-duplicate sizes ===== */
+  html body *,html body .label,html body .back-bar a,html body .meta-col .label{letter-spacing:-1px !important;}
+  .p-title,.why-lead,.challenge-q{font-size:24px !important;}
+  .confidential-note,.vmeta-value{font-size:12.5px !important;}
+  .label,.vhero-tag,.vmeta-label,.media-src{font-size:10.4px !important;}
+  .scc-title,.scc-text h4,.media-title{font-size:15.2px !important;}
+  .media-cta{font-size:13.5px !important;}
+  footer,footer *,.back-bar a{font-size:11px !important;font-weight:500 !important;}
+  .media-title{font-weight:500 !important;}
+  footer > .wrap{flex:1 1 auto;width:100%;}
+  @media(max-width:768px){.p-title,.why-lead,.challenge-q{font-size:19px !important;}}
+  /* type scale v2 (2026-11-11) */
+  .p-title,.why-lead,.challenge-q{font-size:22px !important;}
+  p.body-text,.scen-head .body-text,.ux-row p,.stat-card p,.scc-text p,.media-cta,.reflection p,.sc-two p,.feature-intro{font-size:13px !important;}
+  .ux-row h4,.stat-card h4,.scc-title,.scc-text h4,.media-title{font-size:13px !important;font-weight:500 !important;}
+  footer,footer *,.back-bar a{font-size:13px !important;}
+  @media(max-width:768px){.p-title,.why-lead,.challenge-q{font-size:18px !important;}}
+  /* natural tracking by size (2026-11-11) */
+  html body p,html body .ux-row h4,html body .stat-card h4,html body .scc-title,html body .scc-text h4,html body .media-title,html body .media-cta,html body .ux-row p,html body .stat-card p,html body .scc-text p{letter-spacing:-0.2px !important;}
+  html body .confidential-note,html body .vmeta-value,html body .vmeta-value *{letter-spacing:-0.1px !important;}
+  html body .label,html body .vhero-tag,html body .vmeta-label,html body .media-src,html body .meta-col .label{letter-spacing:.14em !important;}
+  html body footer,html body footer *,html body .back-bar a{letter-spacing:.08em !important;}
+  html body h1,html body h2,html body .p-title,html body .why-lead,html body .challenge-q{letter-spacing:-1px !important;}
+  /* tighter gap: image block -> first item (2026-11-11) */
+  .bg-feature .feature-visual,.bg-feature .scenario-card{margin-bottom:12px !important;}
+  .bg-feature .scenario-card{padding-bottom:28px !important;}
+  /* carousel tighten (2026-11-16) */
+  .scc{margin-bottom:44px !important;}
+  .scc-title{margin-bottom:16px !important;}
+  .scc-card{padding:14px 14px 16px !important;}
+  .scc-text h4{margin-bottom:10px !important;}
+  html body .scc-text p{font-size:12px !important;line-height:1.5 !important;margin-top:8px !important;letter-spacing:-0.1px !important;}
+  html body .scc-text p{margin:auto 0 !important;padding:14px 0;}
+  html body .scc-card{padding-bottom:0 !important;}
+  .scc-dots{margin-top:12px !important;}
+  /* entrance + link hover (2026-11-28) */
+  @keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .back-bar a,.vhero-image,.vhero-tag,.vhero-title,.vhero-content .confidential-note,.vhero-meta{animation:rise 1s cubic-bezier(.23,1,.32,1) both;}
+  .back-bar a{animation-delay:0.05s;}
+  .vhero-image{animation-delay:0.12s;}
+  .vhero-tag{animation-delay:0.22s;}
+  .vhero-title{animation-delay:0.3s;}
+  .vhero-content .confidential-note{animation-delay:0.38s;}
+  .vhero-meta{animation-delay:0.46s;}
+  html body .back-bar a,html body footer a{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.23,1,.32,1),opacity .2s;}
+  html body .back-bar a:hover,html body footer a:hover{background-size:100% 1px;}
+  html body .meta-col a.award-link{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1px no-repeat;padding-bottom:2px;}
+  html body .meta-col a.award-link:hover{animation:redraw .8s cubic-bezier(.23,1,.32,1);}
+  @keyframes redraw{0%{background-size:100% 1px;background-position:100% 100%;}45%{background-size:0 1px;background-position:100% 100%;}45.1%{background-size:0 1px;background-position:0 100%;}100%{background-size:100% 1px;background-position:0 100%;}}
+  @media (prefers-reduced-motion:reduce){.back-bar a,.vhero-image,.vhero-tag,.vhero-title,.vhero-content .confidential-note,.vhero-meta{animation:none;}}
+  /* type rhythm unify (2026-11-28) */
+  html body h1{line-height:1.15 !important;letter-spacing:-1px !important;}
+  html body .challenge-q,html body .why-lead,html body .p-title{line-height:1.25 !important;letter-spacing:-1px !important;}
+  html body p,html body .confidential-note,html body .vmeta-value,html body .meta-col a.award-link{line-height:1.45 !important;}
+  /* title first (2026-11-28) */
+  html body .vhero-head{padding:80px 0 40px !important;}
+  html body .vhero-head h1.vhero-title{margin:0 !important;}
+  html body .vhero-head + .vhero-image + .vhero-content{padding-top:40px !important;}
+  html body .vhero-image{max-width:min(1110px, calc((100vh - 400px) * 1.793), calc(100% - 48px)) !important;}
+  .vhero-tag{animation-delay:.12s !important;} .vhero-title{animation-delay:.2s !important;} .vhero-image{animation-delay:.3s !important;}
+  @media(max-width:860px){html body .vhero-head{padding:20px 24px 28px !important;} html body .vhero-image{max-width:calc(100% - 48px) !important;}}
+  html body .vhero-content{max-width:none !important;width:min(864px, calc(100% - 48px)) !important;margin-left:auto !important;margin-right:auto !important;padding-left:0 !important;padding-right:0 !important;}
+  /* design principles carousel (2026-11-28) */
+  .pc-head{display:flex;justify-content:flex-end;align-items:center;margin:-8px 0 20px;}
+  .pc-nav{display:flex;align-items:center;gap:10px;}
+  html body .pc-count{font-size:12.5px;color:rgba(232,228,220,.5);letter-spacing:.04em !important;margin-right:6px;}
+  .pc-count b{color:#f2f0ec;font-weight:500;}
+  .pc-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#f2f0ec;font-size:15px;cursor:pointer;transition:background .2s,color .2s;}
+  .pc-btn:hover{background:#f2f0ec;color:#141414;}
+  .pc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:24px;outline:none;}
+  .pc-track::-webkit-scrollbar{display:none;}
+  .pc-slide{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;background:#1b1b1d;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:40px;}
+  .pc-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  html body .pc-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f2f0ec;color:#141414;font-size:13px;font-weight:500;margin-bottom:18px;letter-spacing:0 !important;}
+  html body .pc-left h3{font-size:26px !important;font-weight:400 !important;letter-spacing:-1px !important;line-height:1.15 !important;color:#f2f0ec !important;margin:0 0 12px !important;}
+  html body .pc-sub{color:rgba(232,228,220,.55) !important;line-height:1.45 !important;font-size:13px !important;}
+  .pc-right{padding-top:44px;}
+  html body .pc-right h4{font-size:13px !important;font-weight:500 !important;color:#f2f0ec !important;margin:0 0 4px !important;letter-spacing:-0.2px !important;}
+  html body .pc-right p{font-size:13px !important;line-height:1.45 !important;color:rgba(232,228,220,.75) !important;margin:0 0 14px !important;}
+  html body .pc-right p:last-child{margin-bottom:0 !important;}
+  .pc-imgs{display:flex;gap:0;margin-top:40px;align-items:flex-start;}
+  .pc-imgs img{width:0;height:auto;display:block;}
+  .pc-imgs.single img{width:100%;flex:1 1 auto;}
+  .pc-dots{display:flex;justify-content:center;gap:8px;margin-top:28px;}
+  .pc-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s;}
+  .pc-dots button.on{width:20px;border-radius:3px;background:#f2f0ec;}
+  @media(max-width:860px){.pc-slide{padding:24px;}.pc-top{grid-template-columns:1fr;gap:20px;}.pc-right{padding-top:0;}.pc-imgs{flex-wrap:wrap;}.pc-imgs img{width:100% !important;flex:1 1 100% !important;}}
+  .pc-imgs img{height:300px !important;object-fit:cover;}
+  .pc-imgs.single img{object-position:center 55%;}
+  @media(max-width:860px){.pc-imgs img{height:auto !important;}}
+  .pc-slide{display:flex;flex-direction:column;}
+  .pc-imgs{margin-top:auto !important;padding-top:40px;}
+  .pc-slide:nth-child(3) .pc-imgs.single img{object-position:center 72%;}
+  /* principles slides 16:9 (2026-11-28) */
+  html body .pc-slide{aspect-ratio:16/9;padding:32px !important;display:block !important;overflow:hidden;}
+  .pc-grid{display:grid;grid-template-columns:44% 1fr;gap:32px;height:100%;}
+  .pc-text{display:flex;flex-direction:column;min-height:0;}
+  html body .pc-num{margin-bottom:14px !important;}
+  html body .pc-left h3,html body .pc-text h3{font-size:22px !important;font-weight:400 !important;letter-spacing:-1px !important;line-height:1.2 !important;color:#f2f0ec !important;margin:0 0 10px !important;}
+  html body .pc-text .pc-sub{font-size:12.5px !important;line-height:1.4 !important;margin:0 0 18px !important;}
+  html body .pc-points h4{font-size:12.5px !important;font-weight:500 !important;color:#f2f0ec !important;margin:0 0 2px !important;letter-spacing:-0.2px !important;}
+  html body .pc-points p{font-size:12px !important;line-height:1.4 !important;color:rgba(232,228,220,.72) !important;margin:0 0 10px !important;}
+  html body .pc-points p:last-child{margin-bottom:0 !important;}
+  .pc-media{display:grid;gap:10px;min-height:0;align-content:center;}
+  .pc-media.n1{grid-template-rows:1fr;}
+  .pc-media.n2{grid-template-rows:1fr 1fr;}
+  .pc-media img{width:100%;height:100%;min-height:0;object-fit:contain;display:block;}
+  
+  .pc-text{justify-content:center;}
+  /* principles slides: always 16:9, contents scale with card width */
+  .pc-track{container-type:inline-size;}
+  html body .pc-slide{aspect-ratio:16/9 !important;padding:3.7cqw !important;border-radius:1.9cqw !important;}
+  .pc-grid{gap:3.7cqw !important;height:100% !important;grid-template-columns:44% 1fr !important;}
+  html body .pc-num{width:3cqw !important;height:3cqw !important;font-size:1.5cqw !important;margin-bottom:1.6cqw !important;}
+  html body .pc-text h3{font-size:2.56cqw !important;margin:0 0 1.15cqw !important;}
+  html body .pc-text .pc-sub{font-size:1.45cqw !important;margin:0 0 2.1cqw !important;}
+  html body .pc-points h4{font-size:1.45cqw !important;margin:0 0 .25cqw !important;}
+  html body .pc-points p{font-size:1.4cqw !important;margin:0 0 1.15cqw !important;}
+  .pc-media{gap:1.15cqw !important;}
+  .pc-media img{height:100% !important;}
+  @media(max-width:600px){
+    html body .pc-slide{aspect-ratio:auto !important;padding:22px !important;border-radius:14px !important;}
+    .pc-grid{grid-template-columns:1fr !important;gap:18px !important;height:auto !important;}
+    html body .pc-num{width:24px !important;height:24px !important;font-size:12px !important;margin-bottom:12px !important;}
+    html body .pc-text h3{font-size:20px !important;margin-bottom:8px !important;}
+    html body .pc-text .pc-sub,html body .pc-points h4{font-size:13px !important;}
+    html body .pc-points p{font-size:13px !important;margin-bottom:10px !important;}
+    .pc-media img{height:auto !important;}
+  }
+  html body .pc-text .pc-sub{margin-bottom:3.6cqw !important;}
+  .pc-points{border-top:1px solid rgba(255,255,255,.1);padding-top:2.3cqw;}
+  html body .pc-points p{margin-bottom:1.6cqw !important;}
+  @media(max-width:600px){html body .pc-text .pc-sub{margin-bottom:20px !important;}.pc-points{padding-top:16px;}html body .pc-points p{margin-bottom:12px !important;}}
+  .mf-sec .pc-head{margin-top:-28px;}
+  .pc-media video{width:100%;height:100%;min-height:0;object-fit:contain;display:block;background:transparent;}
+  @media(max-width:600px){.pc-media video{height:auto !important;}}
+  .mf-sec .pc-slide:nth-child(2) .pc-grid{grid-template-columns:52% 1fr !important;}
+  .mf-sec .pc-slide:nth-child(2) .pc-text .pc-sub{margin-bottom:2.4cqw !important;}
+  .mf-sec .pc-slide:nth-child(2) .pc-points{padding-top:1.8cqw;}
+  .mf-sec .pc-slide:nth-child(2) .pc-points p{margin-bottom:1.1cqw !important;}
+  /* all slide media same size: 16:9 box */
+  html body .pc-media{display:flex !important;flex-direction:column;justify-content:center;align-items:center;gap:1.15cqw !important;}
+  html body .pc-media img,html body .pc-media video{width:42.4cqw !important;height:23.85cqw !important;flex:0 0 auto;object-fit:cover !important;border-radius:.6cqw;}
+  @media(max-width:600px){html body .pc-media img,html body .pc-media video{width:100% !important;height:auto !important;aspect-ratio:16/9;}}
+  /* dark slides: lighter body weight */
+  html body .pc-text .pc-sub,html body .pc-points p{font-weight:300 !important;}
+  /* Vision AI: lighter body weight on dark (2026-11-28) */
+  html body p,html body .confidential-note,html body .vmeta-value,html body .media-cta{font-weight:300 !important;}
+  html body p.challenge-q,html body p.why-lead,html body p.p-title,html body p.lead{font-weight:400 !important;}
+  /* section titles 26px like Ballie (2026-11-28) */
+  html body h2.h2{font-size:26px !important;line-height:1.15 !important;letter-spacing:-1px !important;}
+  /* detail top nav like landing (2026-11-29) */
+  .back-bar{display:none !important;}
+  .dnav{display:flex;align-items:center;justify-content:space-between;padding:26px calc((100% - min(1080px, calc(100% - 96px)))/2);background:#141414;color:#f2f0ec;font-family:'Inter','Pretendard',sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:20;}
+  html body .dnav-name{font-size:13px !important;font-weight:600 !important;letter-spacing:.01em !important;color:inherit !important;text-decoration:none !important;text-transform:none !important;}
+  .dnav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0;}
+  html body .dnav-links a{font-size:14px !important;font-weight:300 !important;letter-spacing:normal !important;text-transform:none !important;color:inherit !important;opacity:.8;text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:opacity .3s,background-size .5s cubic-bezier(.23,1,.32,1);}
+  html body .dnav-links a:hover{opacity:1;background-size:100% 1px;}
+  .dnav sup{font-size:9px;margin-left:2px;display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#f2f0ec;color:#141414;vertical-align:4px;font-weight:600;letter-spacing:0;}
+  html body .vhero-head{padding-top:48px !important;}
+  @media(max-width:860px){.dnav{padding:20px 24px;}.dnav-links{gap:16px;}html body .dnav-links a{font-size:13px !important;}}
+  /* background cards = Ballie design-challenge cards (2026-11-29) */
+  html body .stat-card{background:rgba(40,42,45,.5) !important;border:0 !important;border-radius:10px !important;padding:16px 14px 18px !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  html body .stat-card h4{font-size:12px !important;font-weight:500 !important;line-height:1.35 !important;letter-spacing:-0.2px !important;color:#fff !important;margin:0 0 10px !important;}
+  html body .stat-card p{font-size:11.5px !important;font-weight:400 !important;line-height:1.5 !important;letter-spacing:-0.2px !important;color:rgba(255,255,255,.58) !important;}
+  html body .stat-grid{gap:12px !important;}
+  html body .stat-grid{max-width:620px !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  @media(max-width:860px){html body .stat-grid{max-width:none !important;grid-template-columns:1fr !important;}}
+  /* CES scenarios: static grid (2026-11-29) */
+  .scg{margin-top:48px;}
+  .scg + .scg{margin-top:40px;}
+  html body .scg-title{font-size:13px !important;font-weight:500 !important;letter-spacing:-0.2px !important;color:#f2f0ec !important;margin:0 0 14px !important;}
+  .scg-grid{display:grid;gap:12px;}
+  .scg-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .scg-grid.n2{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .scg-card{background:rgba(40,42,45,.5);border-radius:10px;padding:12px 12px 16px;display:flex;flex-direction:column;}
+  .scg-media{border-radius:6px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px;background:#000;}
+  .scg-media img{width:100%;height:100%;object-fit:cover;display:block;}
+  html body .scg-card h4{font-size:12px !important;font-weight:500 !important;line-height:1.35 !important;letter-spacing:-0.2px !important;color:#fff !important;margin:0 0 6px !important;padding:0 2px;}
+  html body .scg-card p{font-size:11.5px !important;font-weight:400 !important;line-height:1.5 !important;letter-spacing:-0.2px !important;color:rgba(255,255,255,.58) !important;margin:0 !important;padding:0 2px;}
+  @media(max-width:860px){.scg-grid.n3,.scg-grid.n2{grid-template-columns:1fr;}}
+  html body .stat-grid{max-width:700px !important;margin-top:28px !important;}
+  html body .stat-card p,html body .stat-card h4,html body .scg-card p{text-wrap:pretty;}
+  @media(min-width:861px){html body h2.nowrap-title{white-space:nowrap;}}
+  /* CES scenarios: no card bg, Ballie-flow style (2026-11-29) */
+  html body .scg-grid{gap:28px !important;counter-reset:scg;}
+  html body .scg-card{background:none !important;padding:0 !important;border-radius:0 !important;counter-increment:scg;}
+  html body .scg-media{margin-bottom:16px !important;border-radius:6px !important;}
+  html body .scg-card h4::before{content:counter(scg,decimal-leading-zero);display:block;font-size:10.4px;font-weight:500;letter-spacing:.14em;color:rgba(232,228,220,.45);margin-bottom:8px;}
+  html body .scg-card h4{font-size:13px !important;font-weight:500 !important;color:#f2f0ec !important;margin:0 0 6px !important;padding:0 !important;line-height:1.35 !important;}
+  html body .scg-card p{font-size:13px !important;font-weight:300 !important;line-height:1.45 !important;color:rgba(232,228,220,.72) !important;padding:0 !important;}
+  html body .scg + .scg{margin-top:56px !important;}
+  html body .scg-title{padding-bottom:14px !important;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:24px !important;}
+  /* feature detail rows smaller (2026-11-29) */
+  html body .ux-row{padding:12px 0 !important;}
+  html body .ux-row h4{font-size:12px !important;font-weight:500 !important;line-height:1.35 !important;}
+  html body .ux-row p{font-size:12px !important;line-height:1.5 !important;}
+  /* tighter gaps between main features (2026-11-29) */
+  html body section.bg-feature[style*="padding-top"]{padding-top:32px !important;}
+  /* CES: brighter rule, no numbers, tighter (2026-11-29) */
+  html body .scg-title{border-bottom-color:rgba(255,255,255,.32) !important;margin-bottom:20px !important;}
+  html body .scg-card h4::before{content:none !important;display:none !important;}
+  html body .scg-media{margin-bottom:12px !important;}
+  html body .scg-card h4{margin-bottom:4px !important;}
+  html body .scg + .scg{margin-top:40px !important;}
+  html body .scg-card p{line-height:1.4 !important;}
+  /* body line-height unified 1.4 (2026-11-29) */
+  html body p:not(.challenge-q):not(.why-lead):not(.p-title):not(.lead),html body .confidential-note,html body .vmeta-value,html body .stat-card p,html body .ux-row p,html body .ux-row h4,html body .scg-card p,html body .pc-text .pc-sub,html body .pc-points p,html body .media-cta{line-height:1.4 !important;}
+  /* page title 32px (2026-11-29) */
+  html body h1,html body h1.h1,html body h1.vhero-title,html body .hero h1{font-size:32px !important;line-height:1.2 !important;letter-spacing:-1px !important;}
+  @media(max-width:860px){html body h1,html body h1.h1,html body h1.vhero-title,html body .hero h1{font-size:26px !important;} h1 br.tb{display:none;}}
+  html body .scg-card p{color:rgba(232,228,220,.55) !important;}
+  html body .scg-card h4{font-size:12px !important;}
+  html body .scg-card p{font-size:12px !important;}
+
+  /* type unify draft (2026-11-29) */
+  html body .body-text, html body .media-cta{color:rgba(232,228,220,.74) !important;}
+  html body .vmeta-value, html body .confidential-note, html body .award-link{font-size:12px !important;color:rgba(232,228,220,.74) !important;}
+  html body .scg-title, html body .media-title{font-size:13px !important;font-weight:500 !important;color:#f2f0ec !important;}
+  html body .scg-card h4, html body .ux-row h4, html body .stat-card h4, html body .pc-points h4{font-size:12px !important;font-weight:500 !important;color:#f2f0ec !important;line-height:1.4 !important;letter-spacing:-0.2px !important;}
+  html body .scg-card p, html body .ux-row p, html body .stat-card p{font-size:12px !important;font-weight:300 !important;color:rgba(232,228,220,.55) !important;line-height:1.4 !important;}
+  html body .pc-text .pc-sub{font-size:1.512cqw !important;color:rgba(232,228,220,.74) !important;}
+  html body .pc-points h4{font-size:1.395cqw !important;}
+  html body .pc-points p{font-size:1.395cqw !important;color:rgba(232,228,220,.55) !important;}
+  footer .wrap a[href="index.html#work"]{display:none !important;}
+
+  /* hero meta + feature03 no box (2026-11-29) */
+  html body .scenario-card{background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;}
+  html body .scenario-card .sc-two{gap:12px !important;}
+  html body .scenario-card img{border-radius:6px;}
+  html body .vhero-meta .vmeta-label{display:block;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:12px;}
+  html body .vhero-content .confidential-note{margin:36px 0 0 !important;}
+  html body .vmeta-value,html body .vmeta-value *,html body .confidential-note{letter-spacing:-0.2px !important;line-height:1.4 !important;}
+
+  /* CES group: no rule, tighter (2026-11-29) */
+  html body .scg-title{border-bottom:0 !important;padding-bottom:0 !important;margin-bottom:12px !important;}
+  html body .scg + .scg{margin-top:28px !important;}
+  html body .scg-media{margin-bottom:10px !important;}
+
+  /* section titles 22px unified (2026-11-29) */
+  html body h2,html body h2.h2,html body .h2,html body .final-left h2,html body .featured h2,html body .oi-left h3{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
+  @media(max-width:768px){html body h2,html body h2.h2,html body .h2{font-size:19px !important;}}
+
+  html body section h2.h2,html body section h2,html body div h2,html body .wrap h2.h2,html body .bg-hero-content > h2,html body .sysover-header h2,html body .final-left h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
+
+  /* confidential note under title (2026-11-29) */
+  html body .conf-note{font-size:12px;font-weight:300;line-height:1.4;letter-spacing:-0.2px;max-width:820px;margin:12px 0 0;}
+
+  html body .conf-note,html body .conf-note *{letter-spacing:-0.2px !important;font-size:12px !important;}
+  html body .conf-note{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:14px !important;padding:20px 26px !important;color:rgba(232,228,220,.74) !important;margin:20px 0 0 !important;max-width:820px;box-sizing:border-box;}
+
+  html body .conf-note{margin-top:12px !important;width:fit-content !important;max-width:100% !important;}
+
+  /* confidential note entrance (2026-11-29) */
+  html body .conf-note{animation:rise 1s cubic-bezier(.23,1,.32,1) .26s both;}
+  @media (prefers-reduced-motion:reduce){html body .conf-note{animation:none;}}
+
+  /* features vertical tighten (2026-11-29) */
+  html body .feature-intro{margin-bottom:0 !important;}
+  html body section.bg-feature .feature-visual,html body section.bg-feature .scenario-card{margin-top:20px !important;}
+  html body section.bg-feature .feature-visual + .ux-row,html body section.bg-feature .scenario-card + .ux-row{margin-top:8px !important;}
+  html body section.bg-feature .ux-row{padding:10px 0 !important;}
+  html body section.bg-feature{padding-bottom:40px !important;}
+
+  /* principles: title + side arrows (2026-11-29) */
+  html body .principles-title{margin:0 0 16px !important;max-width:760px;}
+  .pc-frame{position:relative;}
+  html body .pc-head{justify-content:flex-end !important;margin:0 0 10px !important;}
+  .pc-side{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px !important;height:40px !important;background:#141414 !important;}
+  .pc-side:hover{background:#f2f0ec !important;color:#141414 !important;}
+  .pc-side.prev{left:-64px;} .pc-side.next{right:-64px;}
+  @media(max-width:1000px){.pc-side.prev{left:-8px;} .pc-side.next{right:-8px;}}
+
+  /* main feature bg lighter (2026-12-02) */
+  html body section.bg-feature:not(.principles):not(.media){background:#18181a !important;}
+</style>
+</head>
+<body>
+
+  <nav class="dnav" aria-label="Primary">
+  <a href="index.html" class="dnav-name" aria-label="Chloe Kim, home">CHLOE KIM</a>
+  <ul class="dnav-links">
+    <li><a href="index.html#work">Work<sup>4</sup></a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="https://drive.google.com/file/d/10v3whlr5kiQus8UnVnteG7b87m_o5QkR/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+    <li><a href="mailto:chloe_kim@mde.harvard.edu">Email</a></li>
+  </ul>
+</nav>
+
+<!-- HERO (ALLO layout) -->
+  <div class="vhero">
+    <div class="vhero-bg"></div>
+    <div class="vhero-content vhero-head">
+      <span class="vhero-tag">AI Screen Experience &middot; 2026</span>
+      <h1 class="h1 vhero-title">Samsung Vision AI: Reimagining Everyday TV Interaction</h1>
+      <div class="conf-note">Some details of this project are confidential. This case study shares publicly available information and what I learned along the way.<br> If you&rsquo;d like to chat about my experience, feel free to email me! &#128522;</div>
+    </div>
+    <div class="vhero-image">
+      <img src="visionai_assets/hero_welcome_c.jpg" alt="Samsung TV showing the Vision AI home screen with Copilot and Perplexity cards">
+    </div>
+    <div class="vhero-content">
+      <div class="vhero-meta">
+        <div class="meta-col"><span class="vmeta-label">My Role</span><span class="vmeta-value">UX Designer<br>&amp; Interaction Designer</span></div>
+        <div class="meta-col"><span class="vmeta-label">The Team</span><span class="vmeta-value">The project was developed by a cross-functional team including UX and visual designers, AI researchers, software engineers, and product managers.</span></div>
+        <div class="meta-col"><span class="vmeta-label">Launch</span><span class="vmeta-value">Launched in 38 countries, since expanded worldwide across Samsung TV models</span></div>
+        <div class="meta-col"><span class="vmeta-label">Awards</span><span class="vmeta-value">The Edison Awards 2025<br><a class="award-link" href="https://ifdesign.com/en/winner-ranking/project/samsung-vision-ai-tv/758333" target="_blank" rel="noopener">IF Awards Finalist 2026</a></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <section class="bg-background section-pad reveal">
+    <img class="photo-overlay" src="visionai_assets/bg_tv_photo_v3.png?v=3" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="label" style="color:var(--white);">BACKGROUND</div>
+      <h2 class="h2" style="max-width:none;">More content than ever, but harder to actually enjoy.</h2>
+      <div class="intro-text">
+        <p class="body-text">With dozens of OTT apps and endless streaming catalogs, TVs have become increasingly complicated to navigate. What used to be a relaxing living room habit has turned into an endless cycle of searching, switching, and decision fatigue. Research in the UK revealed that viewers spend over 100 hours a year just deciding what to watch&mdash;turning leisure into a frustrating chore.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <h4>High Barrier to Entry</h4>
+          <p>Smart TVs assume technical fluency. Layered menus and complex navigation alienate casual users and older audiences before they even hit play.</p>
+        </div>
+        <div class="stat-card">
+          <h4>Decision Fatigue</h4>
+          <p>Endless recommendations often trigger decision paralysis. People spend more time scrolling through rows of tiles than actually engaging with stories.</p>
+        </div>
+        <div class="stat-card">
+          <h4>Fragmented Flow</h4>
+          <p>Every search or setting adjustment takes over the entire display, abruptly breaking immersion and pulling viewers out of the moment.</p>
+        </div>
+      </div>
+      <div class="why-tv">
+        <div class="label">Why TV Is Different</div>
+        <p class="why-lead">A TV is not a phone or a PC.</p>
+        <p class="body-text">It is watched from across the room, shared by the household, and centered on what is already playing. When a question comes up mid-scene&mdash;where was this filmed, who directed it&mdash;viewers reach for their phones and step out of the story. Simply bringing existing AI services to the big screen would not be enough; AI on TV has to stay connected to what is on screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DESIGN CHALLENGE -->
+  <section class="challenge-band">
+    <div class="wrap">
+      <div class="challenge">
+        <div class="label">The Design Challenge</div>
+        <p class="challenge-q">How can an AI-powered TV eliminate browsing friction and bring effortless immersion back to the living room?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY SHOWCASE: CES 2026 -->
+  <section class="bg-scenarios section-pad reveal">
+    <div class="wrap">
+      <div class="label">KEY SHOWCASE: CES 2026 KEYNOTE</div>
+      <div class="scen-head">
+        <div class="text">
+          <h2 class="h2 nowrap-title">Bringing Vision AI to the global stage.</h2>
+          <p class="body-text" style="margin-bottom:0;">I structured the core interaction scenarios demonstrated during the CES 2026 keynote, showcasing how contextual AI transforms real-time viewing into active engagement.</p>
+        </div>
+        <img class="photo" src="visionai_assets/mainscen_presenter.png" alt="Presenter on stage at CES 2026 keynote">
+      </div>
+
+      <div class="feature-visual sports-video"><video class="feature-video football" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/sports_football_poster.jpg" aria-label="Vision AI recognizes a live football match and switches to AI Football Mode Pro automatically"><source src="visionai_assets/sports_football.webm" type="video/webm"><source src="visionai_assets/sports_football.mp4" type="video/mp4"></video></div>
+      <div class="scg reveal">
+        <h3 class="scg-title">Live Sports Scenario</h3>
+        <div class="scg-grid n3">
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/sports_row1.png" alt="Soccer stadium with teal bounding box overlays"></div><h4>Real-Time Scene Recognition</h4><p>Detects on-screen sports action instantly to serve context-aware stats and insights.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/sports_row2_v2.png" alt="Soccer players celebrating with voice command bubbles"></div><h4>Voice Audio Tuning</h4><p>Resolves viewer frustration with loud commentary or stadium noise by letting users isolate or balance crowd and voice levels with simple speech commands.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/sports_row3_v2.png" alt="Soccer match with stat card overlay"></div><h4>Contextual Q&amp;A</h4><p>Answers live questions (e.g., &ldquo;Who has the momentum today?&rdquo;) with instant, data-backed visual cards.</p></article>
+        </div>
+      </div>
+
+      <div class="scg reveal">
+        <h3 class="scg-title">Contextual Recipe &amp; Cross-Device Handoff</h3>
+        <div class="scg-grid n3">
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/recipe_row1_food_v2.png" alt="Close-up food photo with recipe request bubble"></div><h4>On-Screen Food Recognition</h4><p>Recognizes dishes featured in shows and generates tailored recipes through casual conversation.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/recipe_row2_screenshot.png" alt="Vision AI suggesting a protein-rich branzino recipe based on workout data and a pescatarian preference"></div><h4>Personalized Recipe Generation</h4><p>Tailors each recipe to what Vision AI has learned about the user, such as recent activity from Samsung Health and dietary preferences remembered from past conversations.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/recipe_row3_audience.png" alt="Audience watching kitchen display screen presentation"></div><h4>Seamless Screen Handoff</h4><p>Pushes the generated recipe directly to connected kitchen displays, letting users cook without losing their place on the main TV.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN FEATURE 01 -->
+  <section class="bg-feature section-pad reveal">
+    <div class="wrap">
+      <div class="label">MAIN FEATURE 01</div>
+      <h2 class="h2">Intent-Driven Conversational Discovery</h2>
+      <p class="body-text feature-intro">Navigating traditional smart TVs requires digging through deep menu trees. With Vision AI, users simply speak to engage with the system without pausing playback or interrupting immersion.</p>
+      <div class="feature-visual"><video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_poster.jpg" aria-label="Viewer asks Vision AI to turn up the commentator's voice while watching basketball; AI Sound Controller Pro adjusts the voice level"><source src="visionai_assets/feature1_video.webm" type="video/webm"><source src="visionai_assets/feature1_video.mp4" type="video/mp4"></video></div>
+
+      <div class="ux-row reveal">
+        <h4>Zero-Interruption Voice Controls</h4>
+        <p>Users adjust subtitles, switch picture modes, or launch apps with natural phrases like &ldquo;make the voices clearer&rdquo;&mdash;instantly executed without taking over the full screen.</p>
+      </div>
+      <div class="ux-row reveal">
+        <h4>Contextual Discovery</h4>
+        <p>Casual intents such as &ldquo;something fun and light tonight&rdquo; or &ldquo;who is that actor?&rdquo; return concise, glanceable visual cards directly linked to what is currently playing. Conversations don&rsquo;t end with a single answer: each response links to related videos that can be played right away, turning discovery directly into viewing.</p>
+      </div>
+      <div class="feature-visual" style="margin-top:28px;"><video class="feature-video movie" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_movie_poster.jpg" aria-label="Viewer asks for a movie to watch tonight and Vision AI answers with recommendations and related content cards"><source src="visionai_assets/feature1_movie.webm" type="video/webm"><source src="visionai_assets/feature1_movie.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- MAIN FEATURE 02 -->
+  <section class="bg-feature section-pad reveal" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="label">MAIN FEATURE 02</div>
+      <h2 class="h2">Vision AI Home: In-Context Multitasking</h2>
+      <p class="body-text feature-intro">Conventional TV interfaces force users to choose between watching content or searching menus. Vision AI Home introduces a lightweight, responsive overlay triggered by a single remote click. Designed as a zero-depth UI, topic-based conversations live directly on the home screen, so users never have to move between screens.</p>
+      <div class="feature-visual"><video class="feature-video aibtn" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/home_aibutton_poster.jpg" aria-label="Viewer presses the AI button on the remote and Vision AI Home appears over the content"><source src="visionai_assets/home_aibutton.webm" type="video/webm"><source src="visionai_assets/home_aibutton.mp4" type="video/mp4"></video></div>
+      <div class="ux-row reveal">
+        <h4>Optimized Cognitive Load (A/B Tested)</h4>
+        <p>Rather than overwhelming the screen with endless tiles, we conducted A/B testing to limit the interface to high-confidence, contextually relevant cards&mdash;maximizing discovery while minimizing decision fatigue.</p>
+      </div>
+      <div class="ux-row reveal">
+        <h4>Proactive Today&rsquo;s Topic</h4>
+        <p>Instead of waiting for a search, AI summarizes top news, lifestyle updates, and sports highlights in advance and recommends related videos&mdash;surfacing what viewers may care about before they ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN FEATURE 03 -->
+  <section class="bg-feature section-pad reveal" style="padding-top:56px;">
+    <div class="wrap">
+      <div class="label">MAIN FEATURE 03</div>
+      <h2 class="h2">Ambient Generative Canvas</h2>
+      <p class="body-text feature-intro">Most TVs spend 80% of their day as a lifeless black rectangle in the center of the living room. Vision AI redefines the idle screen into a dynamic, sensing canvas that adapts to the mood of the home.</p>
+
+      <div class="scenario-card reveal">
+        <div class="sc-two">
+          <div class="col"><img src="visionai_assets/feature2b_tv1.png" alt="TV showing mood keyword selection - Unlock your imagination"></div>
+          <div class="col"><img src="visionai_assets/feature2b_tv2.png" alt="TV showing generated visual thumbnail options - What appeals to you"></div>
+        </div>
+      </div>
+
+      <div class="ux-row reveal">
+        <h4>Prompt-Free Mood Generation</h4>
+        <p>Users simply pick an intuitive atmosphere keyword, and the system generates responsive visuals and background audio tailored to the living space.</p>
+      </div>
+      <div class="ux-row reveal">
+        <h4>Conversational Atmosphere Tuning</h4>
+        <p>Through casual voice prompts, viewers can refine lighting, tempo, or visual themes, turning the screen from a static appliance into an ambient companion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN PRINCIPLES & REFLECTIONS -->
+  <section class="bg-feature section-pad principles">
+    <div class="wrap">
+      <div class="label">DESIGN PRINCIPLES &amp; REFLECTIONS</div>
+      <h2 class="h2 principles-title">There was no established playbook for AI on TV, so we had to define our own principles.</h2>
+
+      <div class="pc-head">
+        <div class="pc-nav">
+          <span class="pc-count"><b>1</b> / 3</span>
+          
+        </div>
+      </div>
+      <div class="pc-frame"><button class="pc-btn prev pc-side" type="button" aria-label="Previous principle">&larr;</button><button class="pc-btn next pc-side" type="button" aria-label="Next principle">&rarr;</button>
+      <div class="pc-track" tabindex="0" aria-roledescription="carousel">
+        <article class="pc-slide" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">1</span>
+              <h3>Making AI Reasoning Visible &amp; Trustworthy</h3>
+              <p class="pc-sub">Designing conversational AI for the living room taught me that pure speed doesn&rsquo;t equal user trust. When AI presents answers out of nowhere, users often feel alienated or skeptical.</p>
+              <div class="pc-points">
+              <h4>Step-by-Step Transparency</h4>
+              <p>We designed progressive disclosure cues so viewers can follow the AI&rsquo;s reasoning steps, transforming the interaction from a mysterious black box into an accountable conversation.</p>
+              <h4>Trust Over Speed</h4>
+              <p>In a fast-moving AI market, building user trust mattered more than shipping first. Safeguards around copyright, privacy, and data use were set as top priorities, with every feature reviewed alongside legal from the earliest stages.</p></div>
+            </div>
+            <div class="pc-media n2"><img src="visionai_assets/principle_gallery_answer.jpg" alt="Vision AI answering a request for Berlin galleries and explaining why it recommends LUMAS works">
+            <img src="visionai_assets/recipe_row3_gen.png" alt="TV screen showing the AI's reasoning steps while generating a personalized recipe"></div>
+          </div>
+        </article>
+        <article class="pc-slide" aria-roledescription="slide" aria-label="2 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">2</span>
+              <h3>Radical Accessibility: Lowering the Prompting Barrier</h3>
+              <p class="pc-sub">Advanced AI shouldn&rsquo;t require prompt engineering skills. Many living room users&mdash;especially older adults or casual viewers&mdash;struggle to formulate precise natural language queries.</p>
+              <div class="pc-points">
+              <h4>From Prompting to Recognition</h4>
+              <p>Where conventional AI demands articulate prompts, Vision AI utilizes glanceable, card-based visual affordances.</p>
+              <h4>Inclusive by Default</h4>
+              <p>By putting clear, tappable options right on the screen, we drastically reduced both motor and cognitive load, establishing a truly universal interaction model for every family member.</p></div>
+            </div>
+            <div class="pc-media n1"><img src="visionai_assets/principle_prompt_cards.jpg" alt="Two viewers looking at Vision AI with suggested question cards around the TV screen"></div>
+          </div>
+        </article>
+        <article class="pc-slide" aria-roledescription="slide" aria-label="3 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">3</span>
+              <h3>Preserving Agency: From Control to Intentional Dialogue</h3>
+              <p class="pc-sub">The ultimate trap in AI UX is creating passive dependence. If the system automates everything, the user loses their sense of choice.</p>
+              <div class="pc-points">
+              <h4>Fostering Intentional Choice</h4>
+              <p>We shifted the role of TV AI from a command executor to a conversational partner that stimulates curiosity without taking over.</p>
+              <h4>Quiet Coexistence</h4>
+              <p>By blending context-aware suggestions with serene ambient visuals during idle states, the screen respects the physical living space, remaining ready to assist without demanding continuous attention.</p></div>
+            </div>
+            <div class="pc-media n1"><img src="visionai_assets/home_remote_room.jpg" alt="Viewers pressing the AI button on the remote to start a conversation with Vision AI"></div>
+          </div>
+        </article>
+      </div>
+      </div>
+      <div class="pc-dots"><button class="on" aria-label="Principle 1"></button><button aria-label="Principle 2"></button><button aria-label="Principle 3"></button></div>
+    </div>
+  </section>
+
+  <!-- MEDIA -->
+  <section class="bg-feature section-pad media">
+    <div class="wrap">
+      <div class="label">VISION AI ON MEDIA</div>
+      <a class="media-link" href="https://news.samsung.com/global/interview-the-future-of-screen-experiences-%E2%91%A1-from-watching-to-understanding-with-vision-ai-companion" target="_blank" rel="noopener">
+        <span class="media-src">Samsung Global Newsroom &middot; June 2026</span>
+        <span class="media-title">[Interview] The Future of Screen Experiences &#9313;: From Watching to Understanding With Vision AI Companion</span>
+        <span class="media-cta">Read the interview &rarr;</span>
+      </a>
+      <a class="media-link" href="https://ifdesign.com/en/winner-ranking/project/samsung-vision-ai-tv/758333" target="_blank" rel="noopener">
+        <span class="media-src">iF Design Award &middot; 2026</span>
+        <span class="media-title">Samsung Vision AI TV &mdash; iF Design Award Finalist</span>
+        <span class="media-cta">View the project &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Chloe Kim</span>
+    <a href="index.html#work">&larr; Back to Work</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth momentum scrolling (same engine used by brandonleedesigns.com/sofi)
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 3) });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+
+  // Reveal blocks as they enter the viewport
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  }
+</script>
+<script>
+/* scenario rails: centered active card, infinite loop */
+(function(){
+  document.querySelectorAll('.scc').forEach(c=>{
+    const vp=c.querySelector('.scc-viewport'), prev=c.querySelector('.prev'), next=c.querySelector('.next');
+    const real=[...vp.children], n=real.length;
+    const mk=k=>{const x=k.cloneNode(true);x.setAttribute('aria-hidden','true');x.removeAttribute('aria-label');x.querySelectorAll('img').forEach(i=>i.alt='');return x;};
+    real.forEach(k=>vp.appendChild(mk(k)));
+    real.slice().reverse().forEach(k=>vp.insertBefore(mk(k),vp.firstChild));
+    const cards=[...vp.children];
+    const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+    const centerX=i=>cards[i].offsetLeft-(vp.clientWidth-cards[i].offsetWidth)/2;
+    const cur=()=>{const mid=vp.scrollLeft+vp.clientWidth/2;let best=0,bd=1e9;cards.forEach((k,i)=>{const d=Math.abs(k.offsetLeft+k.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});return best;};
+    const mark=()=>{const a=cur();cards.forEach((k,i)=>k.classList.toggle('is-active',i===a));};
+    const jump=i=>{vp.style.scrollBehavior='auto';vp.style.scrollSnapType='none';vp.scrollLeft=centerX(i);void vp.offsetWidth;vp.style.scrollSnapType='';vp.style.scrollBehavior='';mark();};
+    jump(n);
+    const go=d=>vp.scrollTo({left:centerX(cur()+d),behavior:'smooth'});
+    prev.addEventListener('click',()=>go(-1)); next.addEventListener('click',()=>go(1));
+    cards.forEach((k,i)=>k.addEventListener('click',e=>{if(!k.classList.contains('is-active')){e.preventDefault();vp.scrollTo({left:centerX(i),behavior:'smooth'});}}));
+    let t; vp.addEventListener('scroll',()=>{requestAnimationFrame(mark);clearTimeout(t);t=setTimeout(()=>{const i=cur(); if(i<n) jump(i+n); else if(i>=2*n) jump(i-n);},140);},{passive:true});
+    vp.tabIndex=0; vp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    addEventListener('resize',()=>jump(n+(cur()%n)));
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.pc-track').forEach(t=>{
+  const sec=t.closest('section'), head=sec.querySelector('.pc-head'), dotsWrap=sec.querySelector('.pc-dots');
+  const slides=[...t.children], n=slides.length, dots=[...dotsWrap.querySelectorAll('button')], cnt=head.querySelector('.pc-count b');
+  const idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+24));
+  const go=i=>{i=(i+n)%n; t.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:'smooth'});};
+  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1;};
+  sec.querySelector('.pc-btn.prev').onclick=()=>go(idx()-1);
+  sec.querySelector('.pc-btn.next').onclick=()=>go(idx()+1);
+  dots.forEach((d,k)=>d.onclick=()=>go(k));
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
+  upd();
+  });
+})();
+</script>
+</body>
+</html>
