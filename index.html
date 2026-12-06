@@ -800,6 +800,9 @@
   html body .pg-name{margin:0;font-family:'neue-haas-grotesk-text','Inter Tight',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#f2f0ec;}
   html body .pg-desc{margin:0;font-family:'neue-haas-grotesk-text','Inter Tight',sans-serif;font-size:14px;font-weight:400;line-height:1.45;color:rgba(242,240,236,.5);}
   @media (max-width:640px){html body .pg-info{grid-template-columns:1fr;row-gap:6px;}}
+  /* bio links: plain, underline on hover (2026-12-06) */
+  html body .jk-main a.jk-link{color:inherit !important;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .25s ease,color .25s ease;}
+  html body .jk-main a.jk-link:hover,html body .jk-main a.jk-link:focus-visible{text-decoration-color:currentColor;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/wjj7xbb.css">
@@ -826,7 +829,7 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="jk-intro">
     <h1 class="jk-name">Chloe Kim</h1>
-    <p class="jk-main">Chloe Kim is an interaction designer who worked on home robots, smart home apps, and voice interfaces at Samsung. She now studies how people interact with AI glasses at Harvard&rsquo;s AI and Robotics Lab.</p><p class="jk-path">From Samsung Interaction Designer &rarr; Now at Harvard</p>
+    <p class="jk-main">Chloe Kim is an interaction designer who worked on home robots, smart home apps, and voice interfaces at <a class="jk-link" href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>. She now studies how people interact with AI glasses at <a class="jk-link" href="https://wang.hms.harvard.edu" target="_blank" rel="noopener">Harvard&rsquo;s AI and Robotics Lab</a>.</p><p class="jk-path">From Samsung Interaction Designer &rarr; Now at Harvard</p>
     <p class="jk-sub">Previously at <a href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>, I designed AI experiences for TVs and home robots.<br class="sb"> I&rsquo;m now pursuing a <a href="https://mde.harvard.edu/" target="_blank" rel="noopener">Master in Design Engineering at Harvard</a> and designing interactions<br class="sb"> for AI glasses at Harvard Medical School&rsquo;s <a href="https://wang.hms.harvard.edu/" target="_blank" rel="noopener">AI &amp; Robotics Lab</a>.</p>
   </div>
 </header>
@@ -838,7 +841,7 @@
       <p class="pg-title">Samsung Vision AI</p>
       <div class="pg-img" style="background-image:url('visionai_assets/hero_welcome_c.jpg');background-size:cover;background-position:center;"></div>
     
-      <div class="pg-meta"><ul class="pg-tags"><li>UX Design</li><li>AI Voice Interaction</li><li>CES Scenario</li></ul><div class="pg-info"><p class="pg-name">Samsung Vision AI</p><p class="pg-desc">How a TV listens, answers, and helps around the home.</p></div></div>
+      <div class="pg-meta"><ul class="pg-tags"><li>UX Design</li><li>AI Voice Interaction</li><li>CES Scenario</li></ul><div class="pg-info"><p class="pg-name">Samsung Vision AI</p><p class="pg-desc">Reimagining the TV experience through contextual AI and natural interactions.</p></div></div>
     </a>
     <a href="project-2.html" class="pg-card">
       <p class="pg-title">Samsung Ballie</p>
