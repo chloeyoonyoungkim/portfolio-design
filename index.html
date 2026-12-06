@@ -739,8 +739,51 @@
 
   /* title font: bold like reference (draft) */
   html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:-0.05em !important;}
+
+  /* Adobe Fonts: Neue Haas Grotesk Display Bold for title (fallback Inter Tight) */
+  html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{font-family:'neue-haas-grotesk-display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-weight:500 !important;letter-spacing:-0.03em !important;}
+
+  /* two-column hero like reference (draft G): frame 1080 = ref 792 x1.36 */
+  html body .hero-info-block.jk{height:auto !important;padding-top:104px !important;padding-bottom:72px !important;}
+  html body .hero-info-block.jk .jk-intro{display:grid !important;grid-template-columns:42% 1fr;column-gap:0;align-items:start;}
+  html body .hero-info-block.jk .jk-name{grid-column:1;grid-row:1 / span 3;font-family:'neue-haas-grotesk-display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:48px !important;font-weight:500 !important;letter-spacing:-0.035em !important;line-height:1 !important;margin:0 !important;max-width:none !important;}
+  html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{grid-column:2;font-family:'neue-haas-grotesk-display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:24px !important;font-weight:400 !important;letter-spacing:-0.015em !important;line-height:1.33 !important;margin:72px 0 0 !important;max-width:600px !important;color:#f2f0ec !important;}
+  html body .hero-info-block.jk .jk-sub{grid-column:2;position:static !important;margin:20px 0 0 !important;max-width:600px;}
+  @media(max-width:860px){html body .hero-info-block.jk .jk-intro{grid-template-columns:1fr;}html body .hero-info-block.jk .jk-name,html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-sub{grid-column:1;grid-row:auto;}html body .hero-info-block.jk .jk-main{margin-top:20px !important;font-size:20px !important;}}
+
+  /* name moves into header (draft H) */
+  html body .cnav{display:grid !important;grid-template-columns:42% 1fr;align-items:start !important;}
+  html body .cnav .cnav-name{font-family:'neue-haas-grotesk-display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif !important;font-size:48px !important;font-weight:500 !important;letter-spacing:-0.035em !important;line-height:1 !important;text-transform:none !important;transition:font-size .3s ease;}
+  html body .cnav .cnav-links{justify-content:flex-start !important;width:100%;padding-top:6px !important;}
+  html body .cnav .cnav-links li:last-child{margin-left:auto;}
+  html body .cnav:not(.at-top) .cnav-name{font-size:18px !important;}
+  html body .hero-info-block.jk .jk-name{display:none !important;}
+  html body .hero-info-block.jk{padding-top:108px !important;}
+  html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main{margin-top:0 !important;}
+  @media(max-width:860px){html body .cnav{grid-template-columns:1fr auto;}html body .cnav .cnav-name{font-size:28px !important;}html body .cnav .cnav-links li:last-child{margin-left:0;}}
+  /* align right column to 2nd card */
+  html body .cnav{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:32px !important;}
+  html body .hero-info-block.jk .jk-intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:32px !important;}
+  html body .hero-info-block.jk .jk-main,html body .hero-info-block.jk .jk-intro:not(.lit) .jk-main,html body .hero-info-block.jk .jk-intro.lit .jk-main,html body .hero-info-block.jk .jk-sub{grid-column:2 !important;max-width:none !important;}
+
+  /* nav links like reference: small, comma list, active bright (draft) */
+  html body .cnav .cnav-links{gap:0 !important;padding-top:5px !important;font-size:13px !important;align-items:baseline;}
+  html body .cnav .cnav-links li{margin:0 !important;}
+  html body .cnav .cnav-links a{font-family:'Inter','Pretendard',sans-serif !important;font-size:13px !important;font-weight:500 !important;letter-spacing:-0.01em !important;color:rgba(242,240,236,.42) !important;text-decoration:none;}
+  html body .cnav .cnav-links a.active,html body .cnav .cnav-links a:hover{color:#f2f0ec !important;}
+  html body .cnav .cnav-links li:not(:last-child):not(:nth-last-child(2)) a::after{content:",\00a0";color:rgba(242,240,236,.42);}
+  html body .cnav .cnav-links li:nth-last-child(2) a::after{content:",";color:rgba(242,240,236,.42);}
+  html body .cnav .cnav-links sup{display:none !important;}
+  html body .cnav .cnav-links li:last-child a{color:#f2f0ec !important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+  html body .cnav .cnav-links li:last-child{margin-left:auto !important;}
+  /* single bio block like reference */
+  html body .hero-info-block.jk .jk-sub{display:none !important;}
+  html body .hero-info-block.jk .jk-path{grid-column:2;margin:20px 0 0;font-family:'neue-haas-grotesk-display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:300;letter-spacing:-0.005em;line-height:1.4;color:rgba(242,240,236,.55);}
+  @media(max-width:860px){html body .hero-info-block.jk .jk-path{grid-column:1;}}
+  html body .cnav .cnav-name{font-weight:700 !important;letter-spacing:-0.045em !important;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/wjj7xbb.css">
 </head>
 <body>
 
@@ -749,7 +792,7 @@
 
 <!-- NAV -->
 <nav class="cnav" aria-label="Primary">
-  <a href="#top" class="cnav-name" aria-label="Chloe Kim, home">CHLOE KIM</a>
+  <a href="#top" class="cnav-name" aria-label="Chloe Kim, home">Chloe Kim</a>
   <ul class="cnav-links">
     <li><a href="#work">Work<sup>4</sup></a></li>
     <li><a href="#about">About</a></li>
@@ -764,7 +807,7 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="jk-intro">
     <h1 class="jk-name">Chloe Kim</h1>
-    <p class="jk-main">From problem solving to making every detail work together.</p>
+    <p class="jk-main">Chloe Kim is a product designer shaping how people interact with AI, robots, and connected devices. Her work spans from problem solving to making every detail work together&mdash;across screens, voice, and physical space.</p><p class="jk-path">From Samsung Interaction Designer &rarr; Now at Harvard</p>
     <p class="jk-sub">Previously at <a href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>, I designed AI experiences for TVs and home robots.<br class="sb"> I&rsquo;m now pursuing a <a href="https://mde.harvard.edu/" target="_blank" rel="noopener">Master in Design Engineering at Harvard</a> and designing interactions<br class="sb"> for AI glasses at Harvard Medical School&rsquo;s <a href="https://wang.hms.harvard.edu/" target="_blank" rel="noopener">AI &amp; Robotics Lab</a>.</p>
   </div>
 </header>
