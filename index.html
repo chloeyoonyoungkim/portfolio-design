@@ -803,6 +803,27 @@
   /* bio links: plain, underline on hover (2026-12-06) */
   html body .jk-main a.jk-link{color:inherit !important;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .25s ease,color .25s ease;}
   html body .jk-main a.jk-link:hover,html body .jk-main a.jk-link:focus-visible{text-decoration-color:currentColor;}
+  /* about photo: match text height, square corners (2026-12-06) */
+  html body .about-body .about-col:first-child{position:relative !important;display:block !important;align-self:stretch !important;}
+  html body .about-body .about-col:first-child img{position:absolute !important;inset:0 !important;width:100% !important;max-width:none !important;height:100% !important;aspect-ratio:auto !important;object-fit:cover !important;object-position:50% 30% !important;border-radius:0 !important;}
+  html body .about-body .about-col:last-child{justify-content:flex-start !important;}
+  html body .about-body .about-col h2{margin-top:-0.2em !important;}
+  @media(max-width:860px){html body .about-body .about-col:first-child img{position:static !important;width:100% !important;max-width:320px !important;height:auto !important;aspect-ratio:320/382 !important;}html body .about-body .about-col h2{margin-top:0 !important;}}
+  /* experience: 3 columns — date | role+name | description (2026-12-06) */
+  html body .exp-row{grid-template-columns:96px minmax(0,1fr) !important;column-gap:24px !important;padding-top:14px !important;padding-bottom:14px !important;}
+  html body .exp-body{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:40px;align-items:start;}
+  html body .exp-body .exp-type{grid-column:1;grid-row:1;}
+  html body .exp-body .exp-name{grid-column:1;grid-row:2;margin-bottom:0 !important;}
+  html body .exp-body .exp-desc{grid-column:2;grid-row:1 / span 2;max-width:none !important;padding-top:2px;}
+  html body .info-grid .aw-col{margin-top:56px !important;}
+  @media(max-width:860px){html body .exp-row{grid-template-columns:72px minmax(0,1fr) !important;column-gap:16px !important;}html body .exp-body{display:block;}html body .exp-body .exp-name{margin-bottom:6px !important;}}
+  html body .exp-name a.jk-link{color:inherit !important;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .25s ease;}
+  html body .exp-name a.jk-link:hover,html body .exp-name a.jk-link:focus-visible{text-decoration-color:currentColor;}
+  /* iF link: always visible as link (2026-12-06) */
+  html body .exp-name a.jk-link{text-decoration-color:rgba(242,240,236,.35) !important;}
+  html body .exp-name a.jk-link:hover,html body .exp-name a.jk-link:focus-visible{text-decoration-color:currentColor !important;}
+  html body .exp-name a.jk-link .ext{font-size:.8em;color:rgba(242,240,236,.55);display:inline-block;transition:transform .25s ease,color .25s ease;}
+  html body .exp-name a.jk-link:hover .ext{transform:translate(2px,-2px);color:#f2f0ec;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/wjj7xbb.css">
@@ -919,6 +940,43 @@
           <div class="exp-type">Education</div>
           <div class="exp-name">Ewha Womans University</div>
           <div class="exp-desc">B.F.A. in Industrial Design.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-col aw-col">
+    <span class="s-label">Recognition</span>
+    <div class="exp-rows">
+      <div class="exp-row">
+        <div class="exp-num">2026</div>
+        <div class="exp-body">
+          <div class="exp-type">Award</div>
+          <div class="exp-name"><a class="jk-link" href="https://ifdesign.com/en/winner-ranking/project/samsung-vision-ai-tv/758333" target="_blank" rel="noopener">iF Design Award<span class="ext" aria-hidden="true">&nbsp;&#8599;</span></a></div>
+          <div class="exp-desc">Samsung Vision AI TV &mdash; AI Companion Experience on TV</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-num">2025</div>
+        <div class="exp-body">
+          <div class="exp-type">Patent &middot; Lead Inventor</div>
+          <div class="exp-name">Context-Adaptive Screen Transitions</div>
+          <div class="exp-desc"></div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-num">2021</div>
+        <div class="exp-body">
+          <div class="exp-type">Academic</div>
+          <div class="exp-name">Dean&rsquo;s List</div>
+          <div class="exp-desc">Ewha Womans University</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-num">2019&ndash;20</div>
+        <div class="exp-body">
+          <div class="exp-type">Membership</div>
+          <div class="exp-name">Korea Design Membership+</div>
+          <div class="exp-desc">Korea Institute of Design Promotion</div>
         </div>
       </div>
     </div>
