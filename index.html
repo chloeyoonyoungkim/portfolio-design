@@ -824,6 +824,30 @@
   html body .exp-name a.jk-link:hover,html body .exp-name a.jk-link:focus-visible{text-decoration-color:currentColor !important;}
   html body .exp-name a.jk-link .ext{font-size:.8em;color:rgba(242,240,236,.55);display:inline-block;transition:transform .25s ease,color .25s ease;}
   html body .exp-name a.jk-link:hover .ext{transform:translate(2px,-2px);color:#f2f0ec;}
+  /* ===== mobile (2026-12-11) ===== */
+  @media (max-width:760px){
+    :root,html body{--wrap:calc(100% - 40px) !important;}
+    html body .cnav{display:flex !important;justify-content:space-between !important;align-items:baseline !important;column-gap:16px !important;padding-left:20px !important;padding-right:20px !important;}
+    html body .cnav .cnav-name{font-size:26px !important;white-space:nowrap;}
+    html body .cnav:not(.at-top) .cnav-name{font-size:18px !important;}
+    html body .cnav .cnav-links{width:auto !important;padding-top:0 !important;flex-wrap:nowrap !important;white-space:nowrap;}
+    html body .cnav .cnav-links li:last-child{margin-left:12px !important;}
+    html body .cnav .cnav-links li:nth-last-child(2) a::after{content:"" !important;}
+    html body .hero-info-block.jk{padding-top:96px !important;padding-bottom:40px !important;padding-left:20px !important;padding-right:20px !important;}
+    html body .hero-info-block.jk .jk-intro{display:block !important;}
+    html body .hero-info-block.jk .jk-main{font-size:20px !important;line-height:1.35 !important;}
+    html body .pg-grid{grid-template-columns:1fr !important;row-gap:48px !important;}
+    html body .pg-title{display:none !important;}
+    html body .pg-meta{margin-top:12px !important;}
+    html body .pg-info{margin-top:12px !important;padding-top:12px !important;}
+    html body .about-body{width:calc(100% - 40px) !important;}
+    html body .about-body .about-col:first-child img{max-width:none !important;width:100% !important;aspect-ratio:4/5 !important;}
+    html body .info-grid > .info-col{width:calc(100% - 40px) !important;}
+    html body .contact-bottom,html body .contact-section .contact-col{padding-left:0 !important;padding-right:0 !important;}
+    html body footer > span:first-child{white-space:nowrap;}
+  }
+  @media (hover:none){html body .cursor-circle{display:none !important;}
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/wjj7xbb.css">
