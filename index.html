@@ -848,6 +848,11 @@
   }
   @media (hover:none){html body .cursor-circle{display:none !important;}
   }
+  /* bio: lead + supporting paragraph (2026-12-12) */
+  html body .hero-info-block.jk .jk-more{grid-column:2;margin:20px 0 0;max-width:560px;font-family:'neue-haas-grotesk-text','Inter Tight',sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.005em;color:rgba(242,240,236,.6);}
+  html body .jk-more a.jk-link{color:rgba(242,240,236,.85) !important;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .25s ease;}
+  html body .jk-more a.jk-link:hover,html body .jk-more a.jk-link:focus-visible{text-decoration-color:currentColor;}
+  @media (max-width:760px){html body .hero-info-block.jk .jk-more{font-size:15px;margin-top:16px;}html body .pg-card{flex-direction:column !important;}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/wjj7xbb.css">
@@ -874,7 +879,7 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="jk-intro">
     <h1 class="jk-name">Chloe Kim</h1>
-    <p class="jk-main">Chloe Kim is an interaction designer who worked on home robots, smart home apps, and voice interfaces at <a class="jk-link" href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>. She now studies how people interact with AI glasses at <a class="jk-link" href="https://wang.hms.harvard.edu" target="_blank" rel="noopener">Harvard&rsquo;s AI and Robotics Lab</a>.</p><p class="jk-path">From Samsung Interaction Designer &rarr; Now at Harvard</p>
+    <p class="jk-main">I&rsquo;m an interaction designer working across robotics, voice, and wearable AI.</p><p class="jk-more">I previously designed interactions for home robots, smart home apps, and voice interfaces at <a class="jk-link" href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>. I now study how people interact with AI glasses at <a class="jk-link" href="https://wang.hms.harvard.edu" target="_blank" rel="noopener">Harvard&rsquo;s AI and Robotics Lab</a>.</p><p class="jk-path">From Samsung Interaction Designer &rarr; Now at Harvard</p>
     <p class="jk-sub">Previously at <a href="https://www.samsung.com" target="_blank" rel="noopener">Samsung</a>, I designed AI experiences for TVs and home robots.<br class="sb"> I&rsquo;m now pursuing a <a href="https://mde.harvard.edu/" target="_blank" rel="noopener">Master in Design Engineering at Harvard</a> and designing interactions<br class="sb"> for AI glasses at Harvard Medical School&rsquo;s <a href="https://wang.hms.harvard.edu/" target="_blank" rel="noopener">AI &amp; Robotics Lab</a>.</p>
   </div>
 </header>
