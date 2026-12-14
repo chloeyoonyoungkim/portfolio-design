@@ -839,7 +839,7 @@ html body .al-legend{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0;font-s
 html body .al-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;}
 /* challenge */
 html body .al-hmw{padding:96px 0;}
-html body .al-hmw p.q{font-size:34px !important;line-height:1.3 !important;font-weight:500 !important;color:#fff !important;max-width:900px;margin:0 !important;letter-spacing:-.01em;}
+html body .al-hmw p.q{font-size:28px !important;line-height:1.35 !important;font-weight:400 !important;color:#fff !important;max-width:900px;margin:0 !important;letter-spacing:-.01em;}
 html body .al-hmw p.q em{font-style:normal;color:#b9a8ff;}
 /* pillars + states */
 html body .al-pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:28px 0 0;}
@@ -1174,6 +1174,37 @@ html body .section-pad.al-big{padding:72px 0;}
   html body .al-proto .a:first-child{grid-column:1 / -1;}
   html body .section-pad.al-big{padding:48px 0;}
 }
+
+/* ===== hierarchy aligned with Vision AI ===== */
+html body .al-kicker{display:block;font-size:9.92px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#7e7e7e;margin-bottom:16px;}
+html body h1.al-title{font-size:32px !important;font-weight:400 !important;letter-spacing:-1px !important;line-height:1.25 !important;margin:0 0 14px !important;max-width:864px;}
+html body .al-note{font-size:13px;line-height:1.5;color:#7e7e7e;margin:0 0 40px;}
+html body .vov{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;row-gap:48px;padding:12px 0 72px;}
+html body .vov-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin-bottom:12px;}
+html body .vov > .vov-label{margin:6px 0 0;}
+html body p.vov-lead{margin:0 !important;font-size:20px !important;line-height:1.45 !important;color:#1f1f1f !important;letter-spacing:-0.2px !important;font-weight:400 !important;max-width:none !important;}
+html body .vov-side{display:flex;flex-direction:column;gap:28px;}
+html body .vov-val{font-size:14px;line-height:1.5;color:#333;}
+html body .vov-val a{color:#333;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+html body .vov-sub{font-size:16px;color:#1f1f1f;margin:-2px 0 16px;}
+html body .vov-list{margin:0;padding:0;list-style:none;}
+html body .vov-list li{position:relative;padding-left:18px;margin:0 0 12px;font-size:14px;line-height:1.55;color:#555;}
+html body .vov-list li::before{content:"\00b7";position:absolute;left:2px;top:0;color:#aaa;}
+html body p.body-text{font-weight:300 !important;font-size:13px !important;}
+html body .al-dec h3{font-size:18px !important;font-weight:500 !important;letter-spacing:-0.2px;}
+html body .al-seq h3{font-size:15px !important;font-weight:500 !important;letter-spacing:-0.2px;}
+html body .al-ins-row .c h4,html body .al-jm .st h4,html body .al-states .hd b,html body .al-ref b,html body .al-pnote b,html body .al-pri li > div{font-size:15px !important;font-weight:500 !important;letter-spacing:-0.2px;}
+html body .al-pil b{font-size:15px !important;font-weight:500 !important;letter-spacing:.08em;}
+html body .al-rq p{font-size:15px !important;font-weight:500 !important;}
+html body .al-take p{font-size:15px !important;}
+html body .al-alt h5{font-size:13px !important;font-weight:500 !important;}
+html body .al-ia .nd{font-weight:400;}html body .al-ia .col > .nd,html body .al-ia li .grp{font-weight:500 !important;}html body .al-ia .root .nd{font-weight:500 !important;}
+html body figcaption{font-size:12px !important;}
+html body figcaption b{font-size:13px !important;font-weight:500 !important;}
+@media (max-width:760px){html body .vov{grid-template-columns:1fr;row-gap:24px;}html body .vov > .vov-label{margin:0 0 -12px;}html body p.vov-lead{font-size:18px !important;}html body .vov-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;}html body .vov-side > div:last-child{grid-column:1 / -1;}html body h1.al-title{font-size:26px !important;}}
+html body .al-grad{position:relative;overflow:hidden;background:#1c1a22 !important;}
+html body .al-grad::before{content:"";position:absolute;inset:-40%;background:radial-gradient(ellipse at 22% 70%,#7a3cf0 0%,transparent 55%),radial-gradient(ellipse at 82% 30%,#c0406a 0%,transparent 55%),radial-gradient(ellipse at 55% 110%,#6b4ae8 0%,transparent 45%);opacity:.2;filter:blur(50px) saturate(1.2);pointer-events:none;}
+html body .al-grad > *{position:relative;z-index:1;}
 </style>
 </head>
 <body>
@@ -1191,10 +1222,9 @@ html body .section-pad.al-big{padding:72px 0;}
 <!-- TOP IMAGE / HERO -->
   <section class="bg-page hero-info hero-head">
     <div class="wrap">
-      <div class="label kicker">MOBILITY UX &nbsp;&middot;&nbsp; 2021</div>
-      <h1 class="h1">ALLO</h1>
-      <p class="subtitle" style="max-width:760px;margin-bottom:6px">Reimagining Overnight Gaming in Autonomous Vehicles</p>
-      <p class="al-sub" style="margin:0 0 28px">A social gaming experience inspired by Seoul&rsquo;s after-hours lifestyle.</p>
+      <span class="al-kicker">Mobility UX &middot; 2021</span>
+      <h1 class="h1 al-title">ALLO: Reimagining Overnight Gaming in Autonomous Vehicles</h1>
+      <div class="al-note">A social gaming experience inspired by Seoul&rsquo;s after-hours lifestyle.</div>
     </div>
   </section>
   <div class="hero-visual al-hero">
@@ -1203,22 +1233,27 @@ html body .section-pad.al-big{padding:72px 0;}
 
   <section class="bg-page hero-info section-pad reveal">
     <div class="wrap">
-      <div class="label">Overview</div>
-      <p class="al-lead">ALLO is an autonomous mobility concept inspired by Seoul&rsquo;s vibrant nightlife and the way people reclaim personal time after a long day of work. Designed for casual gamers, ALLO integrates gaming, social interaction, food delivery, and relaxation into a shared in-car experience.</p>
-      <div class="al-meta">
-        <div><div class="label">My Role</div><p>UX &amp; UI Designer</p></div>
-        <div><div class="label">Team</div><p>2 UX Designers (including me), 2 Industrial Designers</p></div>
-        <div><div class="label">Project Type</div><p>Concept project supported by BMW Group Designworks and Korea Design Membership+ (KIDP) &middot; 2021</p></div>
-        <div><div class="label">Recognition</div><p>Certificate of Achievement, BMW Group Designworks<br>Exhibited at Design Korea<br><a href="https://www.behance.net/gallery/142290783/Allo" target="_blank" rel="noopener">Behance project &#8599;</a></p></div>
+      <div class="vov">
+        <div class="vov-label">Overview</div>
+        <p class="vov-lead">ALLO is an autonomous mobility concept inspired by Seoul&rsquo;s vibrant nightlife and the way people reclaim personal time after a long day of work. Designed for casual gamers, ALLO integrates gaming, social interaction, food delivery, and relaxation into a shared in-car experience.</p>
+        <div class="vov-side">
+          <div><div class="vov-label">My Role</div><div class="vov-val">UX &amp; UI Designer</div></div>
+          <div><div class="vov-label">Team</div><div class="vov-val">2 UX Designers (including me), 2 Industrial Designers</div></div>
+          <div><div class="vov-label">Project Type</div><div class="vov-val">Concept project supported by BMW Group Designworks and Korea Design Membership+ (KIDP) &middot; 2021</div></div>
+          <div><div class="vov-label">Recognition</div><div class="vov-val">Certificate of Achievement, BMW Group Designworks<br>Exhibited at Design Korea<br><a href="https://www.behance.net/gallery/142290783/Allo" target="_blank" rel="noopener">Behance project &#8599;</a></div></div>
+        </div>
+        <div class="vov-main">
+          <div class="vov-label">My Contribution</div>
+          <div class="vov-sub">End-to-end UX design</div>
+          <ul class="vov-list">
+            <li>Conducted user interviews and surveys to understand gaming habits and entertainment preferences.</li>
+            <li>Defined the UX strategy, service structure, and user scenarios for autonomous mobility.</li>
+            <li>Designed screen layouts and interactions across the game, delivery, and rest modes.</li>
+            <li>Designed the graphical user interfaces for gaming and food delivery.</li>
+            <li>Worked with the industrial designers to integrate digital interactions with adaptive seating and docking screens.</li>
+          </ul>
+        </div>
       </div>
-      <div class="label" style="margin-top:36px">My Contribution &mdash; End-to-End UX Design</div>
-      <ul class="al-contrib">
-        <li>Conducted user interviews and surveys to understand gaming habits and entertainment preferences.</li>
-        <li>Defined the UX strategy, service structure, and user scenarios for autonomous mobility.</li>
-        <li>Designed screen layouts and interactions across the game, delivery, and rest modes.</li>
-        <li>Designed the graphical user interfaces for gaming and food delivery.</li>
-        <li>Worked with the industrial designers to integrate digital interactions with adaptive seating and docking screens.</li>
-      </ul>
     </div>
   </section>
 
@@ -1302,7 +1337,7 @@ html body .section-pad.al-big{padding:72px 0;}
     </div>
   </section>
 
-  <section class="al-dark al-hmw reveal">
+  <section class="al-dark al-hmw al-grad reveal">
     <div class="wrap">
       <div class="label">The Design Challenge</div>
       <p class="q">How might we turn travel time into a <em>shared gaming experience</em> where people can unwind, connect, and recharge?</p>
