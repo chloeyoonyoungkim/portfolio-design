@@ -754,6 +754,25 @@ html body .ka-p.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));c
 @media (max-width:760px){html body .kafter3{grid-template-columns:1fr;row-gap:48px;}html body .ka-g{grid-template-rows:auto;grid-row:auto;}html body .ka-g.wide{grid-column:auto;}html body .ka-p.two{grid-template-columns:1fr;row-gap:28px;}}
 html body .kph figcaption b:not(.kph-t),html body .kpin{background:#1A8FE3 !important;color:#fff !important;font-weight:700 !important;}
 html body .kpin{box-shadow:0 0 0 4px rgba(26,143,227,.25),0 2px 6px rgba(0,0,0,.15) !important;}
+html body .ut-sec{background:#fff !important;}
+html body .ktest2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:36px;}
+html body .kt2-img{margin:0;}
+html body .kt2-card{background:#f1f2f6;border-radius:20px;padding:28px;}
+html body .kt2-card img{width:100%;display:block;border-radius:8px !important;}
+html body .kt2-img figcaption{font-size:12px;color:#8a8a8a;margin-top:12px;line-height:1.5;}
+html body .kt2-tasks{list-style:none;margin:0 0 28px;padding:0;}
+html body .kt2-tasks li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #e2e2e2;font-size:15px;color:#1f1f1f;}
+html body .kt2-tasks li:last-child{border-bottom:1px solid #e2e2e2;}
+html body .kt2-tasks .n{font-size:11px;letter-spacing:.12em;color:#999;width:22px;}
+html body .kt2-tasks .t{flex:1;}
+html body .kt2-tasks .tag{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:500;}
+html body .tag.ok{background:#e6f4ea;color:#2e7d32;}html body .tag.no{background:#fdecea;color:#c62828;}
+html body .kt2-f{font-size:14px;line-height:1.5;color:#1f1f1f;margin-bottom:20px;}
+html body .kt2-f .lb,html body .kt2-q .lb{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+html body .lb.ok{color:#2e7d32;}html body .lb.no{color:#c62828;}
+html body .kt2-q{background:#eaf4fd;border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.5;color:#1f1f1f;margin-top:8px;}
+html body .kt2-q .lb{color:#1A8FE3;}
+@media (max-width:760px){html body .ktest2{grid-template-columns:1fr;gap:32px;}html body .kt2-card{padding:16px;}}
 </style>
 </head>
 <body>
@@ -850,13 +869,17 @@ html body .kpin{box-shadow:0 0 0 4px rgba(26,143,227,.25),0 2px 6px rgba(0,0,0,.
       <div class="label">Android MVP Test</div>
       <h2 class="h2">Adding details was easy. Finding past records was harder.</h2>
       <p class="body-text kscope">The team built a core-feature Android MVP and tested it with target users on three tasks.</p>
-      <ol class="ktasks"><li><span>1</span>Save a quick observation</li><li><span>2</span>Add details or a photo later</li><li><span>3</span>Find and review a past entry</li></ol>
-      <div class="ktest">
-        <figure class="kt-img"><img src="kongdoc_assets/testing_screens.jpg" alt="Android MVP screens used in testing"><figcaption>MVP screens used in testing, including adding a diary entry with tags and browsing entries by date or category.</figcaption></figure>
-        <div class="kt-res">
-          <div class="kt-box ok"><span>What worked</span>Participants found adding details to an entry quick and convenient.</div>
-          <div class="kt-box no"><span>What did not</span>Participants had trouble locating past records and interpreting them.</div>
-          <div class="kt-q"><span>The question it raised</span>How could caregivers find a specific entry and understand the pattern around it?</div>
+      <div class="ktest2">
+        <figure class="kt2-img"><div class="kt2-card"><img src="kongdoc_assets/testing_screens.jpg" alt="Android MVP screens used in testing"></div><figcaption>MVP screens used in testing, including adding a diary entry with tags and browsing entries by date or category.</figcaption></figure>
+        <div class="kt2-r">
+          <ol class="kt2-tasks">
+            <li><span class="n">01</span><span class="t">Save a quick observation</span></li>
+            <li><span class="n">02</span><span class="t">Add details or a photo later</span><span class="tag ok">Easy</span></li>
+            <li><span class="n">03</span><span class="t">Find and review a past entry</span><span class="tag no">Hard</span></li>
+          </ol>
+          <div class="kt2-f"><span class="lb ok">What worked · Task 02</span>Participants found adding details to an entry quick and convenient.</div>
+          <div class="kt2-f"><span class="lb no">What did not · Task 03</span>Participants had trouble locating past records and interpreting them.</div>
+          <div class="kt2-q"><span class="lb">The question it raised</span>How could caregivers find a specific entry and understand the pattern around it?</div>
         </div>
       </div>
     </div>
