@@ -720,6 +720,26 @@
     html body .pc-points p{font-size:12px !important;line-height:1.45 !important;}
     html body .pc-btn.pc-side{display:none !important;}
   }
+  /* overview block (2026-12-13) */
+  html body .vov{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;row-gap:48px;width:100%;margin:0;text-align:left;}
+  html body .vov-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,228,220,.45);margin-bottom:12px;}
+  html body .vov > .vov-label{margin:6px 0 0;}
+  html body p.vov-lead{margin:0 !important;font-size:20px !important;line-height:1.45 !important;color:#f2f0ec !important;letter-spacing:-0.2px !important;font-weight:400 !important;}
+  html body .vov-side{display:flex;flex-direction:column;gap:28px;}
+  html body .vov-val{font-size:14px;line-height:1.5;color:rgba(232,228,220,.85);}
+  html body .vov-val a.award-link{font-size:inherit !important;line-height:inherit !important;color:inherit !important;}
+  html body .vov-sub{font-size:16px;color:#f2f0ec;margin:-2px 0 16px;}
+  html body .vov-list{margin:0;padding:0;list-style:none;}
+  html body .vov-list li{position:relative;padding-left:18px;margin:0 0 12px;font-size:14px;line-height:1.55;color:rgba(232,228,220,.72);}
+  html body .vov-list li:last-child{margin-bottom:0;}
+  html body .vov-list li::before{content:"\00b7";position:absolute;left:2px;top:0;color:rgba(232,228,220,.4);}
+  @media (max-width:760px){
+    html body .vov{grid-template-columns:1fr;row-gap:24px;}
+    html body .vov > .vov-label{margin:0 0 -12px;}
+    html body p.vov-lead{font-size:18px !important;}
+    html body .vov-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    html body .vov-side > div:last-child{grid-column:1 / -1;}
+  }
 </style>
 </head>
 <body>
@@ -746,11 +766,25 @@
       <img src="visionai_assets/hero_welcome_c.jpg" alt="Samsung TV showing the Vision AI home screen with Copilot and Perplexity cards">
     </div>
     <div class="vhero-content">
-      <div class="vhero-meta">
-        <div class="meta-col"><span class="vmeta-label">My Role</span><span class="vmeta-value">UX Designer<br>&amp; Interaction Designer</span></div>
-        <div class="meta-col"><span class="vmeta-label">The Team</span><span class="vmeta-value">The project was developed by a cross-functional team including UX and visual designers, AI researchers, software engineers, and product managers.</span></div>
-        <div class="meta-col"><span class="vmeta-label">Launch</span><span class="vmeta-value">Launched in 38 countries, since expanded worldwide across Samsung TV models</span></div>
-        <div class="meta-col"><span class="vmeta-label">Awards</span><span class="vmeta-value">The Edison Awards 2025<br><a class="award-link" href="https://ifdesign.com/en/winner-ranking/project/samsung-vision-ai-tv/758333" target="_blank" rel="noopener">IF Awards Finalist 2026</a></span></div>
+      <div class="vov">
+        <div class="vov-label">Overview</div>
+        <p class="vov-lead">Vision AI is a conversational AI feature for Samsung Smart TVs that helps users discover personalized content, learn more about what they&rsquo;re watching, and connect their viewing experience with screens on other home appliances.</p>
+        <div class="vov-side">
+          <div><div class="vov-label">My Role</div><div class="vov-val">UX &amp; Interaction Designer</div></div>
+          <div><div class="vov-label">Launch</div><div class="vov-val">Launched on Samsung Smart TVs in 38 countries</div></div>
+          <div><div class="vov-label">Awards</div><div class="vov-val">The Edison Awards 2025<br><a class="award-link" href="https://ifdesign.com/en/winner-ranking/project/samsung-vision-ai-tv/758333" target="_blank" rel="noopener">iF Design Award Finalist 2026</a></div></div>
+        </div>
+        <div class="vov-main">
+          <div class="vov-label">My Contribution</div>
+          <div class="vov-sub">End-to-end user experience design</div>
+          <ul class="vov-list">
+            <li>Designed AI content discovery interfaces from concept development through information architecture and UI design.</li>
+            <li>Conducted user interviews, synthesized insights from quantitative surveys, and partnered with external research institutes to conduct user interviews in the U.S., Germany, and Korea.</li>
+            <li>Researched conversational AI patterns and defined AI assistant personas to make interactions feel natural and intuitive on TV.</li>
+            <li>Supported the global rollout by iterating on designs based on user feedback, QA findings, and A/B test results. Adapted designs to meet market-specific legal requirements.</li>
+            <li>Developed flagship interactive demo scenarios showcased at CES 2026.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
