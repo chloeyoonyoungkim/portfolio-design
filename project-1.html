@@ -844,6 +844,16 @@
   html body .ab-list b{font-size:12px;font-weight:500;color:#f2f0ec;}
   html body .ab-list span{font-size:10.5px;color:rgba(232,228,220,.5);text-align:right;}
   @media (max-width:760px){html body .ab-box{aspect-ratio:auto !important;padding:16px !important;}html body .ab-list span{display:none;}}
+  /* final experience: large alternating rows (2026-12-13) */
+  html body .fx2{display:flex;flex-direction:column;gap:56px;margin-top:32px;}
+  html body .fx2-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:40px;align-items:center;}
+  html body .fx2-row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);}
+  html body .fx2-row:nth-child(even) .fx2-media{order:2;}
+  html body .fx2-media{aspect-ratio:16/9;background:#1a1a1c;overflow:hidden;}
+  html body .fx2-media img,html body .fx2-media video{width:100%;height:100%;object-fit:cover;display:block;border-radius:0 !important;}
+  html body .fx2-text h4{margin:0 0 10px;font-size:18px !important;font-weight:500 !important;color:#f2f0ec !important;letter-spacing:-0.3px;}
+  html body .fx2-text p{margin:0;font-size:14px !important;line-height:1.55 !important;color:rgba(232,228,220,.62) !important;font-weight:300 !important;}
+  @media (max-width:760px){html body .fx2{gap:36px;}html body .fx2-row,html body .fx2-row:nth-child(even){grid-template-columns:1fr;row-gap:14px;}html body .fx2-row:nth-child(even) .fx2-media{order:0;}}
 </style>
 </head>
 <body>
@@ -965,11 +975,7 @@
     <div class="wrap">
       <div class="label">Final Experience</div>
       <h2 class="h2">Ask, review, and keep watching.</h2>
-      <div class="fx">
-        <div class="fx-step"><div class="fx-media"><video autoplay muted loop playsinline preload="metadata"><source src="visionai_assets/home_aibutton.mp4" type="video/mp4"></video></div><div class="fx-n">01</div><h4>Press the AI button</h4><p>Vision AI Home opens over what&rsquo;s playing. The program keeps running in the Now Playing tile.</p></div>
-        <div class="fx-step"><div class="fx-media"><img src="visionai_assets/principle_prompt_cards.jpg" alt="Suggested question cards"></div><div class="fx-n">02</div><h4>Choose a way in</h4><p>Hold the button to ask by voice, pick a suggested question about the cast, plot, or where to watch, or open Today&rsquo;s Topic for news and trends.</p></div>
-        <div class="fx-step"><div class="fx-media"><video autoplay muted loop playsinline preload="metadata"><source src="visionai_assets/feature1_movie.mp4" type="video/mp4"></video></div><div class="fx-n">03</div><h4>Review and select</h4><p>A short answer arrives with a row of related videos. Viewers select one to play or go straight back to the program.</p></div>
-      </div>
+      <div class="fx2"><div class="fx2-row"><div class="fx2-media"><video autoplay muted loop playsinline preload="metadata"><source src="visionai_assets/home_aibutton.mp4" type="video/mp4"></video></div><div class="fx2-text"><div class="fx-n">01</div><h4>Press the AI button</h4><p>Vision AI Home opens over what&rsquo;s playing. The program keeps running in the Now Playing tile.</p></div></div><div class="fx2-row"><div class="fx2-media"><img src="visionai_assets/principle_prompt_cards.jpg" alt="Suggested question cards"></div><div class="fx2-text"><div class="fx-n">02</div><h4>Choose a way in</h4><p>Hold the button to ask by voice, pick a suggested question about the cast, plot, or where to watch, or open Today&rsquo;s Topic for news and trends.</p></div></div><div class="fx2-row"><div class="fx2-media"><video autoplay muted loop playsinline preload="metadata"><source src="visionai_assets/feature1_movie.mp4" type="video/mp4"></video></div><div class="fx2-text"><div class="fx-n">03</div><h4>Review and select</h4><p>A short answer arrives with a row of related videos. Viewers select one to play or go straight back to the program.</p></div></div><div class="fx2-row"><div class="fx2-media"><video autoplay muted loop playsinline preload="metadata"><source src="visionai_assets/feature1_video.mp4" type="video/mp4"></video></div><div class="fx2-text"><div class="fx-n">04</div><h4>Or just say it</h4><p>The same voice entry handles quick requests during playback, such as &ldquo;Turn up the commentator&rsquo;s voice,&rdquo; without opening a new screen.</p></div></div></div>
     </div>
   </section>
 <!-- KEY SHOWCASE: CES 2026 -->
@@ -984,7 +990,8 @@
         <img class="photo" src="visionai_assets/mainscen_presenter.png" alt="Presenter on stage at CES 2026 keynote">
       </div>
 
-            <div class="scg-carousel reveal">
+            <div class="feature-visual sports-video"><video class="feature-video football" autoplay muted loop playsinline preload="metadata" aria-label="Vision AI recognizes a live football match and switches to AI Football Mode Pro automatically"><source src="visionai_assets/sports_football.webm" type="video/webm"><source src="visionai_assets/sports_football.mp4" type="video/mp4"></video></div>
+      <div class="scg-carousel reveal">
         <button class="scg-arrow prev" type="button" aria-label="Previous scenario">&larr;</button>
         <div class="scg-track">
       <div class="scg scg-slide">
