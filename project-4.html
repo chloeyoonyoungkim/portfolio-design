@@ -678,6 +678,82 @@
   @media (max-width:760px){
     html body .sx-btn{display:none !important;}
   }
+  /* ===== KongDoc rework draft (2026-12-13) ===== */
+  html body .ksum{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;row-gap:28px;margin-top:8px;}
+  html body .ksum-lead{margin:0 !important;font-size:19px !important;line-height:1.45 !important;color:#1f1f1f !important;letter-spacing:-0.3px !important;}
+  html body .ksum-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;}
+  html body .ksum-meta p{margin:0;font-size:13px !important;line-height:1.5 !important;}
+  html body .ksum-also{font-size:12px !important;color:#8a8a8a !important;margin:24px 0 0 !important;}
+  html body .kparas{max-width:720px;}
+  html body .kparas p{margin:0 0 12px !important;}
+  html body .kcap{font-size:12px !important;color:#8a8a8a !important;margin-top:10px !important;}
+  html body .kscope{max-width:720px;}
+  html body .kfind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;margin-top:28px;}
+  html body .kf{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;border-top:1px solid #ddd;padding-top:14px;}
+  html body .kf-n{font-size:11px;letter-spacing:.12em;color:#999;margin-bottom:8px;}
+  html body .kf h4{margin:0 0 8px !important;font-size:15px !important;font-weight:500 !important;color:#1f1f1f !important;line-height:1.35 !important;}
+  html body .kf p{margin:0 0 16px !important;font-size:13px !important;line-height:1.5 !important;color:#666 !important;}
+  html body .kf p i{display:block;font-style:normal;color:#999;margin-top:4px;}
+  html body .kf-r{align-self:start;border-left:2px solid #3d5afe;padding:2px 0 2px 12px;font-size:13px;line-height:1.5;color:#1f1f1f;}
+  html body .kf-r span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#3d5afe;margin-bottom:4px;}
+  html body .kphones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px;}
+  html body .kphones.two{grid-template-columns:repeat(2,minmax(0,260px));justify-content:start;gap:40px;}
+  html body .kph{margin:0;}
+  html body .kph-img{position:relative;max-width:240px;}
+  html body .kph-img img{width:100%;display:block;border-radius:0 !important;}
+  html body .kph figcaption{font-size:12.5px;line-height:1.5;color:#555;margin-top:14px;max-width:260px;}
+  html body .kph-t{display:block;font-size:14px;font-weight:500;color:#1f1f1f;margin-bottom:4px;}
+  html body .kph figcaption b:not(.kph-t),html body .kpin{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#3d5afe;color:#fff;font-size:10px;font-weight:600;margin-right:3px;}
+  html body .kpin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(61,90,254,.22);}
+  html body .kafter{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:56px;align-items:start;}
+  html body .kh3{font-size:17px !important;font-weight:500 !important;color:#1f1f1f !important;margin:0 0 10px !important;}
+  html body .ktasks{list-style:none;margin:20px 0 28px;padding:0;display:flex;gap:12px;flex-wrap:wrap;}
+  html body .ktasks li{border:1px solid #ddd;padding:8px 14px;font-size:13px;color:#1f1f1f;background:#fff;}
+  html body .ktasks li span{color:#3d5afe;font-size:11px;margin-right:8px;}
+  html body .ktest{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start;}
+  html body .kt-img{margin:0;}
+  html body .kt-img img{width:100%;display:block;border-radius:0 !important;}
+  html body .kt-img figcaption{font-size:12px;color:#8a8a8a;margin-top:10px;}
+  html body .kt-box,html body .kt-q{padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.5;color:#1f1f1f;background:#fff;border:1px solid #e3e3e3;}
+  html body .kt-box span,html body .kt-q span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:#999;}
+  html body .kt-box.ok span{color:#2e7d32;}html body .kt-box.no span{color:#c62828;}
+  html body .kt-q{background:#eef1ff;border-color:#cfd7ff;}html body .kt-q span{color:#3d5afe;}
+  html body .ed-note{border:1px dashed #c99a00;background:#fff6d6;color:#7a5b00;font-size:12px;line-height:1.45;padding:10px 12px;margin:24px 0 0;}
+  html body .ed-note span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:4px;}
+  @media (max-width:760px){
+    html body .ksum{grid-template-columns:1fr;row-gap:16px;}html body .ksum-l:empty{display:none;}
+    html body .ksum-meta{grid-template-columns:1fr;row-gap:16px;}
+    html body .kfind,html body .kphones,html body .kafter,html body .ktest{grid-template-columns:1fr;row-gap:28px;}
+    html body .kphones.two{grid-template-columns:1fr;}
+    html body .kph-img{max-width:220px;}
+    html body .kf{grid-row:auto;display:block;}
+  }
+@media (max-width:760px){html body .kafter h3,html body .kafter .kh3{margin-top:56px !important;}}
+html body .ksum{grid-template-columns:1fr !important;}html body .ksum-meta{grid-template-columns:200px 200px minmax(0,260px) !important;column-gap:56px !important;}@media (max-width:760px){html body .ksum-meta{grid-template-columns:1fr !important;}}
+html body .ksum-meta{grid-template-columns:200px 200px minmax(0,340px) !important;}html body .ksum-meta p.ksum-also{margin:8px 0 0 !important;font-size:12px !important;line-height:1.5 !important;color:#8a8a8a !important;}html body .hero-info .ksum{padding-bottom:72px;}@media (max-width:760px){html body .hero-info .ksum{padding-bottom:48px;}}
+@media (max-width:760px){html body .ksum-meta{grid-template-columns:1fr !important;}}
+html body .kf p em.kf-c{display:block;font-style:normal;color:#444;margin-top:12px;padding-top:10px;border-top:1px solid #e2e2e2;}
+html body .kph-img{max-width:none !important;background:#f1f2f6;border-radius:20px;padding:32px 0;}
+html body .bg-page .kph-img{background:#fff;}
+html body .kph-in{position:relative;width:200px;margin:0 auto;aspect-ratio:496/1074;border-radius:26px;overflow:visible;}
+html body .kph-in img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px !important;box-shadow:0 10px 30px rgba(20,30,80,.10);}
+html body .kph figcaption{max-width:none !important;}
+html body .kphones.two{grid-template-columns:repeat(2,minmax(0,1fr)) !important;max-width:560px;}
+@media (max-width:760px){html body .kph-img{max-width:none !important;}html body .kph-in{width:190px;}html body .kphones.two{grid-template-columns:1fr !important;}}
+html body .kafter2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px;}html body .kafter2 > div:last-child{grid-column:span 2;}
+html body .kafter2 > div:last-child{padding-left:0;}
+html body .kafter2 .body-text{max-width:520px;}
+@media (max-width:760px){html body .kafter2{grid-template-columns:1fr;}html body .kafter2 > div:last-child{grid-column:auto;}}
+html body .kafter3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:28px;margin-top:36px;}
+html body .ka-g{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:24px;}
+html body .ka-g.wide{grid-column:span 2;}
+html body .ka-t{border-top:1px solid #dcdcdc;padding-top:16px;}
+html body .ka-t .body-text{margin:0 !important;max-width:520px;}
+html body .ka-n{display:block;font-size:11px;letter-spacing:.12em;color:#999;margin-bottom:10px;}
+html body .ka-p.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;}
+@media (max-width:760px){html body .kafter3{grid-template-columns:1fr;row-gap:48px;}html body .ka-g{grid-template-rows:auto;grid-row:auto;}html body .ka-g.wide{grid-column:auto;}html body .ka-p.two{grid-template-columns:1fr;row-gap:28px;}}
+html body .kph figcaption b:not(.kph-t),html body .kpin{background:#1A8FE3 !important;color:#fff !important;font-weight:700 !important;}
+html body .kpin{box-shadow:0 0 0 4px rgba(26,143,227,.25),0 2px 6px rgba(0,0,0,.15) !important;}
 </style>
 </head>
 <body>
@@ -696,8 +772,8 @@
   <section class="bg-page hero-info hero-head">
     <div class="wrap">
       <div class="label kicker">HEALTHCARE &nbsp;&middot;&nbsp; 2019&ndash;2021</div>
-      <h1 class="h1">KongDoc: Behavior Diary for Children with Autism</h1>
-      <p class="subtitle">Helping caregivers track behavior so children with autism spectrum disorder (ASD) receive accurate, continuous care.</p>
+      <h1 class="h1">KongDoc</h1>
+      <p class="subtitle" style="max-width:760px">KongDoc helps caregivers of autistic children quickly record behavioral observations, add context later, and review patterns before clinical visits.</p>
     </div>
   </section>
 
@@ -707,261 +783,83 @@
 
   <section class="bg-page hero-info">
     <div class="wrap">
-      <div class="meta-row">
-        <div class="meta-col">
-          <div class="label">MY ROLE</div>
-          <p>UX Designer<br>&amp; Project Manager</p>
-        </div>
-        <div class="meta-col">
-          <div class="label">THE TEAM</div>
-          <p>2 Medical Doctors,<br>2 Software Engineers</p>
-        </div>
-        <div class="meta-col">
-          <div class="label">AWARDS</div>
-          <p>2019 &middot; Dreamshare Medical Hackathon<br>
-             2020 &middot; Yonsei Start-up Incubation Program<br>
-             2020 &middot; Digital Health Hackathon (1st Place)<br>
-             2021 &middot; Kakao Impact Incubation Program</p>
+      <div class="ksum">
+        <div class="ksum-meta">
+          <div><div class="label">My Role</div><p>UX Designer &amp; Project Manager</p></div>
+          <div><div class="label">Team</div><p>2 medical doctors and 2 software engineers</p></div>
+          <div><div class="label">Project Outcome</div><p>Android MVP tested with target users<br>1st Place, 2020 Digital Health Hackathon</p><p class="ksum-also">Also selected for Dreamshare Medical Hackathon (2019), Yonsei Start-up Incubation (2020), and Kakao Impact Incubation (2021).</p></div>
         </div>
       </div>
-      <hr class="divider">
     </div>
   </section>
-
-  <!-- BACKGROUND -->
+<!-- THE UX PROBLEM -->
   <section class="bg-page section-pad reveal">
     <div class="wrap">
-      <div class="label">BACKGROUND</div>
-      <h2 class="h2">My interest began through working with children with ASD.</h2>
-      <p class="body-text">Through volunteering with diverse groups of children, I developed a deep interest in early childhood development. By working with both typically developing children and children with autism spectrum disorder (ASD), I became increasingly aware of the challenges their parents face, particularly in accessing timely and effective support.</p>
-      <div class="photo-strip"><img src="kongdoc_assets/background_photos.png" alt="Volunteering with children"></div>
-      <div class="stat-grid">
-        <div class="stat-card">
-          <h4>High Treatment Costs &amp; Long Wait Times</h4>
-          <p>The cost of effective autism treatment is extremely high. Applied Behavior Analysis (ABA), one of the most widely recognized treatment methods, can cost up to &#8361;4 million per month for full-time sessions. (Autism Partnership Korea)</p>
-        </div>
-        <div class="stat-card">
-          <h4>Rising Prevalence of ASD</h4>
-          <p>According to the CDC, the prevalence of autism spectrum disorder in the United States has risen sharply, from 1 in 166 children (0.67%) in 2004 to 1 in 68 (1.46%) in 2016, and further to 1 in 59 (1.69%) in 2018.</p>
-        </div>
-        <div class="stat-card">
-          <h4>Importance of Early Intervention</h4>
-          <p>Early intervention plays a critical role in improving developmental outcomes for children with autism. Missing this window often leads to significantly higher costs and longer treatment periods later in life.</p>
-        </div>
+      <div class="label">The UX Problem</div>
+      <h2 class="h2">Something happens, and there is no time to write it down.</h2>
+      <div class="kparas">
+        <p class="body-text">A caregiver is focused on their child when a behavior comes up. Writing a detailed account in that moment is rarely practical. Later, the details are scattered across notes, photos, videos, and other caregivers. At a short clinical appointment, the caregiver then has to decide which of those observations to share.</p>
+        <p class="body-text">We focused on caregivers who are starting or managing developmental therapy. I first saw this gap while volunteering with children with autism.</p>
       </div>
+      <div class="diagram-box"><img src="kongdoc_assets/problem_diagram.png" alt="Child, parents, unorganized behavior records, and doctor"></div>
+      <p class="kcap">Observations pass from child to parents to doctor, but arrive as scattered pictures, notes, and videos.</p>
     </div>
   </section>
-
-  <!-- PROBLEM -->
+<!-- RESEARCH -->
   <section class="bg-page section-pad reveal">
     <div class="wrap">
-      <div class="label">PROBLEM</div>
-      <h2 class="h2">Fragmented behavior records disrupt clinical interpretation and continuity of care.</h2>
-      <div class="diagram-box"><img src="kongdoc_assets/problem_diagram.png" alt="Problem diagram"></div>
-      <p class="body-text">Among the various issues related to developmental disabilities, we focused on behavioral records of children with developmental disabilities. For children with developmental disabilities, everyday behavioral observations often play an important role in clinical assessment and ongoing care. Caregivers often document behaviors through scattered photos, videos, and notes, making it difficult to identify patterns and communicate them efficiently during clinical visits.</p>
-
-      <div class="target-box">
-        <div class="label">TARGET USER GROUP</div>
-        <h3>Caregivers during the initiation and management phase of developmental therapy</h3>
-        <div class="target-flex">
-          <img src="kongdoc_assets/target_group_tight.png" alt="Target user group stages">
-          <div class="side-text">Caregivers&rsquo; needs and decision-making priorities shift depending on their psychological state, parenting stage, and position within the treatment journey.</div>
-        </div>
+      <div class="label">Research</div>
+      <h2 class="h2">What caregivers and clinicians told us shaped three design directions.</h2>
+      <p class="body-text kscope">The team ran one-on-one interviews with six parents of autistic children (about 35 minutes each) and six clinicians and therapists: two child psychiatrists, two speech-language therapists, and two occupational therapists.</p>
+      <div class="kfind"><div class="kf"><span class="kf-n">01</span><h4>Caregivers are occupied when an event happens.</h4><p>&ldquo;When a behavioral issue happens, I&rsquo;m too busy handling the situation, removing dangerous objects or calming them down&hellip;&rdquo; <i>Caregiver C</i></p><div class="kf-r"><span>Design response</span>Separate an immediate capture from documentation later.</div></div><div class="kf"><span class="kf-n">02</span><h4>Several people may care for the same child.</h4><p>Grandparents, teachers, and childcare providers each see part of the day, so records end up incomplete.</p><div class="kf-r"><span>Design response</span>Give caregivers a shared place for schedules and observations.</div></div><div class="kf"><span class="kf-n">03</span><h4>Preparing for a short appointment is hard.</h4><p>Parents were unsure what to bring, and clinicians said they wanted to see behavior over time.</p><div class="kf-r"><span>Design response</span>Let caregivers review entries and see patterns across a period.</div></div></div>
+    </div>
+  </section>
+<!-- MAIN DECISION -->
+  <section class="bg-white section-pad reveal" style="background:#fff;">
+    <div class="wrap">
+      <div class="label">Key Design Decision</div>
+      <h2 class="h2">Log in the moment. Add context later.</h2>
+      <p class="body-text kscope">A detailed form asks for attention a caregiver doesn&rsquo;t have in the moment. So logging happens in two steps: save the observation fast, then come back to add notes, photos, and triggers.</p>
+      <div class="kphones">
+        <figure class="kph"><div class="kph-img"><div class="kph-in"><img src="kongdoc_assets/signup_phone_v5.png" alt="Setup screen for choosing frequently observed symptoms"><span class="kpin" style="left:76%;top:52%">1</span><span class="kpin" style="left:82%;top:81%">2</span></div></div><figcaption><b class="kph-t">1. Set up</b>Caregivers pick the observations their child shows often. <b>1</b> Selected symptoms become one-tap options later. <b>2</b> They can skip and add this later.</figcaption></figure>
+        <figure class="kph"><div class="kph-img"><div class="kph-in"><img src="kongdoc_assets/quicklog_phone_v5.png" alt="Quick Log screen with symptom options and Save"><span class="kpin" style="left:75%;top:30%">1</span><span class="kpin" style="left:93%;top:57%">2</span></div></div><figcaption><b class="kph-t">2. Save a quick entry</b><b>1</b> The current time is filled in automatically. <b>2</b> Tap an observation, then Save.</figcaption></figure>
+        <figure class="kph"><div class="kph-img"><div class="kph-in"><img src="kongdoc_assets/dashboard_phone_v5.png" alt="Home dashboard with recent records and Add details"><span class="kpin" style="left:50%;top:32%">1</span><span class="kpin" style="left:68%;top:53%">2</span></div></div><figcaption><b class="kph-t">3. Come back and add context</b><b>1</b> The saved entry appears under Recent records with its time. <b>2</b> Add details reopens the same entry.</figcaption></figure>
       </div>
     </div>
   </section>
-
-  <!-- RESEARCH -->
+<!-- AFTER SAVING -->
   <section class="bg-page section-pad reveal">
     <div class="wrap">
-      <div class="label">RESEARCH</div>
-      <h2 class="h2">Interviews revealed that parents were too busy, records were fragmented, and they didn&rsquo;t know what kind of data should be shared.</h2>
-      <p class="methodology">Desk Research : Surveys, Developmental Disability Blogs
-Field Research : Qualitative research (user and expert interviews)
-Data Modeling : Affinity Mapping, Personas
-Service Concept : Brainstorming
-Service Define : user scenario, storyboard, IA</p>
-
-      <div class="research-grid rg2">
-        <div class="rcard rc2">
-          <div class="rc-label">Stakeholder Definition</div>
-          <h5 class="rc-title">Mapping the care ecosystem</h5>
-          <p class="rc-desc">We mapped everyone around a child&rsquo;s care to see where behavioral data breaks down across institutions and roles.</p>
-          <div class="rc-media rc-diagram"><img src="kongdoc_assets/stakeholder_diagram.png" alt="Stakeholder ecosystem diagram" style="width:100% !important;max-width:100% !important;margin:0 !important;"></div>
+      <div class="label">After an Entry Is Saved</div>
+      <h2 class="h2">Records are shared, then reviewed before a visit.</h2>
+      <div class="kafter3">
+        <div class="ka-g">
+          <div class="ka-t"><span class="ka-n">01</span><h3 class="kh3">Shared records</h3><p class="body-text">Grandparents and childcare teachers often look after the child too. A shared calendar shows who is with the child, so whoever is there can record what they see.</p></div>
+          <div class="ka-p"><figure class="kph"><div class="kph-img"><div class="kph-in"><img src="kongdoc_assets/calendar_phone_v5.png" alt="Shared schedule calendar screen"><span class="kpin" style="left:50%;top:74%">1</span></div></div><figcaption><b class="kph-t">Shared schedule</b><b>1</b> Each schedule lists the caregiver who is with the child.</figcaption></figure></div>
         </div>
-        <div class="rcard rc2">
-          <div class="rc-label">In-Depth Interviews</div>
-          <h5 class="rc-title">6 parents of children with ASD</h5>
-          <dl class="rc-meta">
-            <div><dt>Children</dt><dd>Ages 3&ndash;5 and 6&ndash;12</dd></div>
-            <div><dt>Method</dt><dd>1:1 interviews, 35 min each</dd></div>
-          </dl>
-          <div class="rc-media"><img src="kongdoc_assets/interview_photos.png" alt="Interview process photos"></div>
-          <p class="rc-insight">Caregiving is an ongoing negotiation between emotional labor and time pressure.</p>
-        </div>
-        <div class="rcard rc2">
-          <div class="rc-label">Professional Research</div>
-          <h5 class="rc-title">6 clinicians and therapists</h5>
-          <dl class="rc-meta">
-            <div><dt>Doctors</dt><dd>2 child psychiatrists</dd></div>
-            <div><dt>Therapists</dt><dd>2 speech-language, 2 occupational</dd></div>
-            <div><dt>Method</dt><dd>1:1 interviews</dd></div>
-          </dl>
-          <p class="rc-insight">Professionals need longitudinal patterns, but the data they receive is episodic and shaped by caregiver stress.</p>
+        <div class="ka-g wide">
+          <div class="ka-t"><span class="ka-n">02</span><h3 class="kh3">Reviewing records before a visit</h3><p class="body-text">Two views help caregivers prepare for a short appointment. Both show caregiver-reported observations.</p></div>
+          <div class="ka-p two"><figure class="kph"><div class="kph-img"><div class="kph-in"><img src="kongdoc_assets/report_phone2_v5.png" alt="Response Reports list of all records"><span class="kpin" style="left:75%;top:19%">1</span><span class="kpin" style="left:48%;top:30%">2</span></div></div><figcaption><b class="kph-t">Find an observation</b><b>1</b> Switch between By Behavior, By Period, and All. <b>2</b> Each card shows the behavior, when it happened, and its context.</figcaption></figure><figure class="kph"><div class="kph-img"><div class="kph-in"><img src="kongdoc_assets/report_phone1_v5.png" alt="Response Reports behavioral patterns chart"><span class="kpin" style="left:85%;top:30%">1</span><span class="kpin" style="left:50%;top:45%">2</span></div></div><figcaption><b class="kph-t">Review patterns</b><b>1</b> Change this month for each behavior. <b>2</b> Frequency compared across periods.</figcaption></figure></div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- KEY INSIGHTS -->
-  <section class="bg-insights section-pad reveal">
-    <div class="wrap">
-      <div class="label">KEY INSIGHTS &amp; FEATURE DEFINITIONS</div>
-      <h2 class="h2">Caregivers need an easier way to capture, share, and communicate a child&rsquo;s behavioral progress.</h2>
-      
-      <div class="insight-grid" tabindex="0" aria-roledescription="carousel">
-        <div class="insight-card">
-          <h4>Guardians&rsquo; parenting styles and emotional states affect their records</h4>
-          <div class="q">&ldquo;When a behavioral issue happens, I&rsquo;m too busy handling the situation, removing dangerous objects or calming them down&hellip;&rdquo;<br>Caregiver C</div>
-        </div>
-        <div class="insight-card">
-          <h4>Multiple caregivers often share roles, leading to data fragmentation.</h4>
-          <div class="q">&ldquo;My child is sometimes cared for by their grandmother or a teacher, and in those cases, it&rsquo;s hard to manage all the records consistently.&rdquo;<br>Caregiver A</div>
-        </div>
-        <div class="insight-card">
-          <h4>Uncertainty about what to report during short doctor visits</h4>
-          <div class="q">&ldquo;The consultation is so short, and I never know what I should show the doctor. I just freeze up.&rdquo;<br>Caregiver B</div>
-        </div>
-        <div class="row2">
-          <div class="insight-card">
-            <h4>Data for both the doctor and the parents is needed. Track data for long-term treatment</h4>
-            <div class="q">Experts emphasized the importance of offering the service in a digital format that enables doctors and therapists to easily review behavior logs and track progress.</div>
-          </div>
-          <div class="insight-card">
-            <h4>Emotional Sensitivity of Caregivers</h4>
-            <div class="q">Caregivers often experience significant emotional stress. The product should be designed to support their emotional well-being as well as provide practical tools.</div>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="fd-sub">Turning fragmented observations into shared, actionable records.</h3>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="emoji">&#128214;</div>
-          <h4>Guided logging for busy routines</h4>
-          <p>Reduce documentation burden through quick, structured prompts that caregivers can complete during busy routines.</p>
-        </div>
-        <div class="feature-card">
-          <div class="emoji">&#127968;</div>
-          <h4>Shared behavior logs and schedule management</h4>
-          <p>Enable multiple caregivers to collaboratively manage a shared schedule and behavioral records. This ensures all stakeholders are &ldquo;on the same page&rdquo; regarding the child&rsquo;s developmental status.</p>
-        </div>
-        <div class="feature-card">
-          <div class="emoji">&#128200;</div>
-          <h4>Visualized reports for clinical communication</h4>
-          <p>Provide summarized, visual reports highlighting only the most relevant data for clinical use. This helps caregivers quickly and clearly communicate during short medical appointments.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOLUTIONS (carousel) -->
-  <section class="bg-white section-pad reveal it-sec sx-sec" style="background:#fff;">
-    <div class="wrap sx-wrap">
-      <div class="sx-frame">
-      <button class="sx-btn prev" type="button" aria-label="Previous solution">&larr;</button>
-      <div class="sx-track" tabindex="0" aria-roledescription="carousel">
-        <div class="sx-slide">
-      <div class="label">SOLUTION 1</div>
-      <h2 class="h2">Quick Logs During Daytime, Detailed Updates Afterwards</h2>
-      <div class="it-card">
-        <div class="sol2-cols">
-          <div>
-            <h5>Symptom input during sign-up</h5>
-            <p>Children with ASD often show a recurring set of symptoms. During sign-up, users select the ones their child frequently exhibits, so the system can later provide personalized insights.</p>
-          </div>
-          <div>
-            <h5>Quick logging during daytime</h5>
-            <p>When a symptom occurs, caregivers are busy managing the situation. Quick Log saves the symptom and a timestamp with a single tap.</p>
-          </div>
-          <div>
-            <h5>Detailed context logging</h5>
-            <p>Quick Logs can be expanded later with triggers, consequences, and calming strategies, building a richer record for pattern analysis and clinical consultation.</p>
-          </div>
-        </div>
-        <div class="it-phones">
-          <img src="kongdoc_assets/signup_phone_v5.png" alt="Sign-up symptom input screen">
-          <img src="kongdoc_assets/quicklog_phone_v5.png" alt="Quick log screen">
-          <img src="kongdoc_assets/dashboard_phone_v5.png" alt="Home dashboard screen">
-        </div>
-      </div>
-        </div>
-        <div class="sx-slide">
-      <div class="label">SOLUTION 2</div>
-      <h2 class="h2">Shared Behavior Logging Across All Caregivers</h2>
-      <div class="it-card">
-        <div class="sol2-cols">
-          <div>
-            <h5>Logging Based on Shared Schedule</h5>
-            <p>In most cases, parenting is not handled solely by the parents. Grandparents and childcare providers are often involved in the child&rsquo;s daily care. This leads to gaps in behavioral records and fragmented information. By linking behavior logging to a shared schedule, caregivers who spend time with the child are prompted to record observations in a timely and structured way.</p>
-            <div class="legend">
-            <span class="sw"><span class="dot my"></span> My schedule</span>
-            <span class="sw"><span class="dot others"></span> Others</span>
-            <span class="sw"><span class="dot today"></span> Today</span>
-          </div>
-          </div>
-        </div>
-        <div class="it-phones">
-          <img src="kongdoc_assets/calendar_phone_v5.png" alt="Shared schedule calendar screen">
-        </div>
-      </div>
-        </div>
-        <div class="sx-slide">
-      <div class="label">SOLUTION 3</div>
-      <h2 class="h2">Visualized Reports for Clinical Communication</h2>
-      <div class="it-card">
-        <div class="sol2-cols">
-          <div>
-            <h5>Building Objective Data</h5>
-            <p>By allowing users to input the frequency of symptoms over defined time periods, the system accumulates objective data on behavioral patterns. This enables visual tracking of symptom progression for caregivers, while also laying the foundation for personalized service expansion.</p>
-          </div>
-          <div>
-            <h5>Focused View for Clinical Use</h5>
-            <p>The reporting feature prioritizes delivering only clinically relevant information in a short time frame. Informed by physician interviews, it allows filtering by symptom and time to surface trends in frequency and severity.</p>
-          </div>
-        </div>
-        <div class="it-phones">
-          <img src="kongdoc_assets/report_phone1_v5.png" alt="Response reports: behavioral patterns chart">
-          <img src="kongdoc_assets/report_phone2_v5.png" alt="Response reports: all records list">
-        </div>
-      </div>
-        </div>
-      </div>
-      <button class="sx-btn next" type="button" aria-label="Next solution">&rarr;</button>
-      </div>
-      <div class="sc-dots sx-dots"><button class="on" aria-label="Solution 1"></button><button aria-label="Solution 2"></button><button aria-label="Solution 3"></button></div>
-    </div>
-  </section>
-
-  <!-- USER TESTING -->
+<!-- USER TESTING -->
   <section class="bg-page section-pad reveal ut-sec">
     <div class="wrap">
-      <div class="label">USER TESTING</div>
-      <h2 class="h2">Testing the MVP with target users</h2>
-      <p class="body-text">A core-feature MVP was developed as an Android app and tested with target users through user testing (UT) sessions.</p>
-      <div class="ut-grid">
-        <div class="ut-card ut-img"><img src="kongdoc_assets/testing_screens.jpg" alt="User testing scenario screens"></div>
-        <div class="ut-stack">
-          <div class="ut-card"><div class="scenarios">
-            <h5>Test Scenarios</h5>
-            1) Log a problem behavior using the quick record feature<br>
-            2) Add detailed notes and photos later as a developmental diary<br>
-            3) Browse and review previously logged records
-          </div></div>
-          <div class="ut-card ut-find"><div class="ut-k">Finding</div><p>Step 2 (detailed input) was found to be quick and convenient. However, users found it difficult to locate and interpret past records intuitively.</p></div>
-      </div>
+      <div class="label">Android MVP Test</div>
+      <h2 class="h2">Adding details was easy. Finding past records was harder.</h2>
+      <p class="body-text kscope">The team built a core-feature Android MVP and tested it with target users on three tasks.</p>
+      <ol class="ktasks"><li><span>1</span>Save a quick observation</li><li><span>2</span>Add details or a photo later</li><li><span>3</span>Find and review a past entry</li></ol>
+      <div class="ktest">
+        <figure class="kt-img"><img src="kongdoc_assets/testing_screens.jpg" alt="Android MVP screens used in testing"><figcaption>MVP screens used in testing, including adding a diary entry with tags and browsing entries by date or category.</figcaption></figure>
+        <div class="kt-res">
+          <div class="kt-box ok"><span>What worked</span>Participants found adding details to an entry quick and convenient.</div>
+          <div class="kt-box no"><span>What did not</span>Participants had trouble locating past records and interpreting them.</div>
+          <div class="kt-q"><span>The question it raised</span>How could caregivers find a specific entry and understand the pattern around it?</div>
         </div>
       </div>
+    </div>
   </section>
 
   <footer>
